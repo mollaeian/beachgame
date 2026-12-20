@@ -1,0 +1,30 @@
+<svg viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6de1ed"/><stop offset="1" stop-color="#d0fff2"/></linearGradient>
+<pattern id="holes" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3.6" fill="#192d4a"/><circle cx="8" cy="9" r="3" fill="#702c31"/></pattern>
+<path id="bat" d="M-9 68Q-13 57-31 45C-83 8-54-61 0-61S83 8 31 45Q13 57 9 68Z"/>
+<path id="leaf" d="M0 0Q35-22 81 7L59 3L61 8L43 3L48 8L27 4L32 10Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V190H0Z"/>
+<circle cx="104" cy="91" r="73" fill="#ffdf69"/>
+<path fill="#fff" opacity=".8" d="M170 58h79q-6-9-17-7q-14-19-30 1q-18-4-32 6M242 119h70q-20-12-32-7q-15-5-38 7"/>
+<path fill="#16afc4" d="M0 133H500v57H0Z"/>
+<path fill="#077b9c" d="M0 148q90 15 220-4t280 3v43H0"/>
+<path fill="#fff" d="M0 155q120-20 240 3t260-5v37H0"/>
+<path fill="#ffce88" d="M0 158q120-20 240 5t260-3v30H0"/>
+<path stroke="#fff" stroke-width="2" d="M204 140h47m8 0h8m104 6h64m-84-5h40m-102 11h29"/>
+<g fill="#075471" transform="translate(-8 29)"><use href="#leaf" transform="rotate(-23) scale(1.3)"/><use href="#leaf" transform="rotate(10)"/><use href="#leaf" transform="rotate(42) scale(1.1)"/><use href="#leaf" transform="rotate(74)"/></g>
+<g transform="translate(127 87) rotate(34)">
+<rect x="-10" y="59" width="20" height="81" rx="4" fill="#102b46"/>
+<path d="M-10 78l20 7m-20 3 20 7m-20 3 20 7m-20 3 20 7" stroke="#39617d" stroke-width="3"/>
+<use href="#bat" x="5" y="1" stroke="#0a2542" stroke-width="7" fill="#0a2542"/>
+<use href="#bat" fill="#ff5c32" stroke="#102b46" stroke-width="4"/>
+<circle r="51" cy="-4" fill="url(#holes)"/>
+<path d="M-34 34L34-34" stroke="#ff6334" stroke-width="18"/>
+<path d="M-30 31L31-30" stroke="#fff4da" stroke-width="7"/>
+<path d="M-12 52L12 52L7 63H-7Z" fill="#102b46"/>
+</g>
+<ellipse cx="198" cy="169" rx="36" ry="5" fill="#cf8356" opacity=".55"/>
+<g transform="translate(191 143) rotate(-23)"><circle r="25" fill="#e1ff49"/><path d="M-25 0Q-10-12 0 0T25 0A25 25 0 0 1-25 0" fill="#ff7535"/><path d="M-25 0Q-10-12 0 0T25 0" fill="none" stroke="white" stroke-width="3"/></g>
+<path d="M235 28q6-2 10 5q2-8 9-9m-45 63q6-2 10 5q2-8 9-9" fill="none" stroke="#11516a" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

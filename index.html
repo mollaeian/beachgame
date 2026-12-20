@@ -1,0 +1,126 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f8fc"><title>Beach Game | Q&K</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8fc;color:#102944;font:16px/1.7 Vazirmatn,Tahoma,sans-serif}main{width:min(100%,530px);margin:auto;padding:0 16px 40px}header,.row,.step,.numbers,.match,article,.brand{display:flex;align-items:center;justify-content:space-between}header{height:74px;direction:ltr}.brand{font:bold italic 25px Arial;letter-spacing:-1px;gap:8px}svg{width:24px;height:24px;vertical-align:middle}.brand svg{width:39px;height:39px}button,input,select{font:inherit;color:inherit;border:1px solid #dce5ef;border-radius:13px;background:white;padding:9px 13px;min-height:44px}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.34;cursor:default}header button{border-radius:50%;width:44px;padding:0;display:grid;place-items:center}.hero{background:url(cover.svg) center/cover;aspect-ratio:500/190;border-radius:23px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 0 5% 46%;direction:ltr}.hero b{font:italic 1000 clamp(42px,13vw,73px)/1 Arial;letter-spacing:-.07em}.hero span{font:bold clamp(11px,3vw,15px) Arial;letter-spacing:.13em}h2{font-size:20px;margin:21px 0 10px}section,article,dialog{background:white;border:1px solid #e1e9f1;border-radius:20px;box-shadow:0 4px 14px #113b6105}section{padding:0 15px}.row{min-height:84px;gap:8px}.row+.row,details,.match+.match{border-top:1px solid #e8edf3}.label{display:flex;align-items:center;gap:10px;font-weight:700}.icon{display:grid;place-items:center;background:#def7f8;color:#067685;width:44px;height:44px;border-radius:14px}.orange{background:#ffede5;color:#d64c18}small{font-size:13px;font-weight:400;display:block;color:#546980}.step{direction:ltr;gap:2px}.step button{font:24px Arial;width:44px;padding:0;background:#f5f8fc}.step button:last-child{background:#102944;color:white;border:0}output{font-size:21px;width:42px;text-align:center;font-weight:800}summary{cursor:pointer;font-size:15px;padding:15px 0;color:#15637b;font-weight:600}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-bottom:15px}input{width:100%;min-width:0}article{background:#e2f4f7;border:none;padding:16px 0;margin:16px 0;text-align:center}article div{flex:1;font-size:14px}article div+div{border-right:1px solid #bddfe7}article b{display:block;font-size:23px;line-height:1.35}.primary{background:#ff622f;color:#151f33;width:100%;border:0;min-height:58px;font-size:17px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:10px}.note{text-align:center;font-size:14px;color:#51667c;margin:12px 0}.match{gap:7px;min-height:90px;padding:10px 0}.team{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;text-align:center}.versus{font:bold italic 14px Arial;color:#73859a}.tag{color:#08717d;background:#def7f8;padding:4px 11px;border-radius:9px;font-size:14px}.court{padding:13px 0 4px;text-align:center}.court~.court{border-top:1px solid #dee6ef}.rest{padding:12px;font-size:14px;color:#51667c;overflow-wrap:anywhere}.tools{display:flex;gap:8px;position:sticky;top:0;background:#f4f8fc;padding:10px 0;z-index:1}.tools select{flex:1;min-width:0;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%23102944' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 12px center;padding-left:34px}dialog{width:min(90%,420px);color:inherit;padding:22px}dialog::backdrop{background:#0b294780}dialog h2{margin-top:0}h3{margin:15px 0 8px;font-size:17px}.done{background:#d5f8e6;color:#146148}h3 button{font-size:14px;min-height:40px}bdi{unicode-bidi:isolate}#alert{color:#a03916;font-size:14px}p:empty{display:none}
+@media(max-width:370px){.icon{display:none}section{padding:0 10px}.step button{width:40px}article div{font-size:13px}.label{font-size:15px}main{padding:0 11px 26px}}
+@media print{header button,.tools,h3 button,.edit{display:none}section,h3{break-inside:avoid}h3{break-after:avoid}body{background:white}}
+.score{width:100%;margin-bottom:12px;background:#eff7fb;border:0;color:#115379}.score.done{background:#d5f8e6;color:#146148}#result label{display:flex;align-items:center;justify-content:space-between;margin:16px 0;gap:12px;overflow-wrap:anywhere}#result input{width:82px;flex-shrink:0;text-align:center;font-size:20px}.actions{display:flex;gap:8px;margin-top:12px;justify-content:space-between}table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;margin-bottom:12px}th,td{padding:9px 3px;border-bottom:1px solid #e3eaf1}td:first-child{max-width:95px;overflow-wrap:anywhere}tbody tr:first-child{background:#fff5da}.edit{font-size:14px}#rank summary{font-weight:bold;font-size:16px}#rank{margin-bottom:10px}#result{max-height:90dvh}#warn{color:#af3718}
+.mode{display:flex;gap:5px;padding:4px;background:#eef3f8;border-radius:16px;margin:10px 0 15px;direction:ltr}.mode button{flex:1;background:transparent;border:0;line-height:1.35}.mode button[aria-pressed=true]{background:#102944;color:white}.mode small{color:inherit;font-weight:400}.modeTitle{display:block;padding-top:14px;font-weight:bold}
+#roster{border-top:1px solid #e8edf3;scroll-margin-top:12px}#fields{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#fields label{font-size:14px;color:#425870}#fields input{display:block;color:#102944;margin-top:3px;font-size:16px;padding:10px}#fields input:focus{outline:2px solid teal}.rename{width:100%;margin:6px auto 0;color:#086878}@media print{.rename{display:none}}</style>
+<main><header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg>Beach Game</div><button aria-label="راهنما" onclick="help.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v.6M12 17v.1"/></svg></button></header>
+<div id="setup"><div class="hero"><b>Q&amp;K</b><span>BEACH TENNIS</span></div>
+<h2>تنظیمات مسابقه</h2><section><span class="modeTitle">نوع مسابقه</span><div class="mode" role="group" aria-label="نوع مسابقه"><button id="doubleBtn" onclick="switchGame(false)">Double<small>دو به دو</small></button><button id="singleBtn" onclick="switchGame(true)">Single<small>یک به یک</small></button></div>
+<div class="row"><div class="label"><div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 2v20M2 8h20M2 16h20M6 8v8m12-8v8M6 12h12"/></svg></div><div>تعداد زمین‌ها<small>زمین‌های در دسترس</small></div></div><div class="step"><button aria-label="کاهش زمین" onclick="change(-1,0)">−</button><output id="courts"></output><button aria-label="افزایش زمین" onclick="change(1,0)">+</button></div></div>
+<div class="row"><div class="label"><div class="icon orange"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg></div><div>تعداد بازیکنان<small><span id="formatText">بازی دو به دو</span></small></div></div><div class="step"><button aria-label="کاهش بازیکن" onclick="change(0,-1)">−</button><output id="players"></output><button aria-label="افزایش بازیکن" onclick="change(0,1)">+</button></div></div>
+<div id="roster"><h3>ثبت نام بازیکنان</h3><small>نام هر نفر را بنویسید. برای نام‌های خالی، شمارهٔ بازیکن نمایش داده می‌شود.</small><div id="fields" class="grid"></div></div></section>
+<p id="alert" role="alert"></p><div id="stats"></div>
+<button class="primary" onclick="make()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 10h18M8 10v11m-5-6h18M8 2v5m8-5v5"/></svg><span id="saveLabel">ساخت جدول مسابقات</span></button>
+<p class="note" id="ruleText">هر بازیکن دقیقاً یک‌بار با هر نفر هم‌تیمی می‌شود.</p></div>
+<div id="board" hidden></div></main>
+<dialog id="help"><h2>راهنمای <bdi>Q&K</bdi></h2>ابتدا نوع مسابقه، سپس تعداد زمین‌ها و بعد تعداد بازیکنان را انتخاب کنید. اگر نامی وارد نکنید، شمارهٔ بازیکن نمایش داده می‌شود.<p>در حالت Single هر دو بازیکن دقیقاً یک‌بار مقابل هم بازی می‌کنند. حداقل دو نفر لازم است.</p><p>در حالت Double هر مسابقه دو زوج دارد، پس تعداد کل زوج‌ها باید زوج باشد. برای همین فقط مضرب‌های ۴ و یک نفر بیشتر از آن‌ها قابل انتخاب‌اند. هر نفر با همه یک‌بار هم‌تیمی می‌شود. حریف‌ها ممکن است تکرار شوند. برای هر زمین، نتیجه را با نام بازیکنان ثبت کنید. با ثبت همهٔ نتایج یک نوبت، آن نوبت پایان می‌یابد. اگر زمین کافی نباشد، بازی‌ها در چند نوبت برگزار می‌شوند.</p><button class="primary" onclick="help.close()">متوجه شدم</button></dialog>
+<dialog id="result"><form id="scoreform"><h2 id="matchTitle"></h2>
+<label><span id="teamA"></span><input id="aScore" inputmode="numeric" required maxlength="4" placeholder="۰"></label>
+<label><span id="teamB"></span><input id="bScore" inputmode="numeric" required maxlength="4" placeholder="۰"></label>
+<p id="warn" role="alert"></p><button class="primary">ذخیرهٔ نتیجه</button><div class="actions"><button type="button" onclick="result.close()">انصراف</button><button type="button" id="removeScore" onclick="clearResult()">حذف نتیجه</button></div></form></dialog>
+<script src="schedule.js"></script><script>
+const doublesList=Array.from({length:32},(_,i)=>4*(1+(i>>1))+i%2),fa=x=>x.toLocaleString('fa-IR'),def=i=>'بازیکن '+fa(i+1),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let single=false,nums,capacity,c=2,n=8,names=[],saved=null
+try{saved=JSON.parse(localStorage.beachQK||'null')}catch{}
+if(saved){single=!!saved.single;saved.scores??={};c=saved.c;n=saved.n;names=saved.names.slice()}
+function summaryHTML(){return '<article>'+[[Math.ceil(Math.floor(n/capacity)/c)*(n%2?n:n-1),'نوبت'],[n*(n-1)/capacity,'مسابقه'],[n-1,'بازی هر نفر']].map(([x,s])=>'<div><b>'+fa(x)+'</b>'+s+'</div>').join('')+'</article>'}
+function switchGame(isSingle){
+ single=isSingle;capacity=single?2:4
+ nums=single?Array.from({length:64},(_,i)=>i+2):doublesList
+ doubleBtn.setAttribute('aria-pressed',String(!single))
+ singleBtn.setAttribute('aria-pressed',String(single))
+ formatText.textContent=single?'بازی یک به یک':'بازی دو به دو'
+ ruleText.textContent=single?'هر بازیکن دقیقاً یک‌بار مقابل هر نفر بازی می‌کند.':'هر بازیکن دقیقاً یک‌بار با هر نفر هم‌تیمی می‌شود.'
+ const old=n
+ if(!nums.includes(n))n=nums.find(x=>x>=n)
+ change(0,0)
+ if(old!==n)document.getElementById('alert').textContent='برای جلوگیری از تکرار هم‌تیمی، تعداد نفرات به '+fa(n)+' تغییر کرد.'
+}
+function change(dc,dn){
+ c+=dc;n=nums[nums.indexOf(n)+dn];courts.value=fa(c);players.value=fa(n)
+ document.querySelectorAll('.step button').forEach((b,i)=>b.disabled=[c===1,c===16,n===nums[0],n===65][i])
+ saveLabel.textContent=saved&&!!saved.single===single&&saved.n===n&&saved.c===c?'ذخیره نام‌ها و بازگشت به جدول':'ثبت نام‌ها و ساخت جدول مسابقات'
+ stats.innerHTML=summaryHTML()
+ if(fields.childElementCount!==n){
+ fields.replaceChildren()
+ for(let i=0;i<n;i++){let el=document.createElement('input');el.placeholder='نام';el.dir='auto';el.name='player'+i;el.autocomplete='off';el.setAttribute('aria-label',def(i));el.maxLength=26;el.value=names[i]||'';el.oninput=()=>names[i]=el.value;let label=document.createElement('label');label.textContent=def(i);label.append(el);fields.append(label)}
+ }
+ document.getElementById('alert').textContent=c>Math.floor(n/capacity)?'با این تعداد بازیکن، حداکثر '+fa(Math.floor(n/capacity))+' زمین هم‌زمان استفاده می‌شود.':''
+}
+function persist(){try{localStorage.beachQK=JSON.stringify(saved)}catch{}}
+function make(){
+ const list=Array.from(fields.querySelectorAll('input'),(el,i)=>el.value.trim()||def(i))
+ if(new Set(list).size<n){document.getElementById('alert').textContent='برای تشخیص بازیکنان، نام‌های متفاوت وارد کنید.';const el=fields.querySelectorAll('input')[list.findIndex((v,i)=>list.indexOf(v)!==i)];el.setCustomValidity('نام تکراری است. نام دیگری وارد کنید.');el.reportValidity();el.oninput=()=>{el.setCustomValidity('');names[+el.name.slice(6)]=el.value};return}
+ if(saved&&!!saved.single===single&&saved.n===n&&saved.c===c)saved.names=list
+ else{if((saved?.done.length||Object.keys(saved?.scores||{}).length)&&!confirm('جدول جدید جایگزین جدول و وضعیت بازی‌های قبلی شود؟'))return
+ saved={c,n,single,names:list,rounds:single?singles(n,c):schedule(n,c),done:[],scores:{}}}
+ persist();show();scrollTo(0,0)
+}
+function edit(){change(0,0);board.hidden=true;setup.hidden=false;scrollTo(0,0)}
+function statusText(){return fa(saved.done.length)+' از '+fa(saved.rounds.length)+' نوبت انجام شده'}
+let selectedRound,selectedCourt
+function openScore(i,j){
+ selectedRound=i;selectedCourt=j
+ matchTitle.textContent='نوبت '+fa(i+1)+' · زمین '+fa(j+1)
+ const teams=saved.rounds[i][j],score=saved.scores[i+'-'+j]
+ ;[teamA,teamB].forEach((el,k)=>el.textContent=teams[k].map(x=>saved.names[x]).join(' و '))
+ aScore.value=score?.[0]??'';bScore.value=score?.[1]??'';removeScore.hidden=!score;warn.textContent=''
+ result.showModal()
+}
+function clearResult(){
+ if(confirm('نتیجهٔ این مسابقه حذف شود؟'))updateResult(null)
+}
+function updateResult(value){
+ const i=selectedRound,j=selectedCourt,key=i+'-'+j
+ if(value)saved.scores[key]=value
+ else delete saved.scores[key]
+ saved.done=saved.done.filter(x=>x!==i)
+ if(saved.rounds[i].every((_,k)=>saved.scores[i+'-'+k]))saved.done.push(i)
+ persist();result.close();progress.textContent=statusText()
+ draw(+document.querySelector('.tools select').value);ranking()
+}
+scoreform.onsubmit=e=>{
+ e.preventDefault()
+ const values=[aScore,bScore].map(el=>el.value.trim().replace(/[۰-۹٠-٩]/g,x=>x.charCodeAt(0)%16))
+ if(values.some(x=>!/^\d{1,4}$/.test(x))){warn.textContent='برای هر طرف یک عدد صحیح از ۰ تا ۹۹۹۹ وارد کنید.';return}
+ updateResult(values.map(Number))
+}
+function scoring(i,j){
+ let score=saved.scores[i+'-'+j]
+ return '<button class="score '+(score?'done':'')+'" onclick="openScore('+i+','+j+')">'+(score?'سمت راست '+fa(score[0])+' · سمت چپ '+fa(score[1])+' | ویرایش':'ثبت نتیجه')+'</button>'
+}
+function ranking(){
+ const rows=saved.names.map(name=>({name,g:0,w:0,l:0,d:0}))
+ for(const [key,score] of Object.entries(saved.scores)){
+ const [i,j]=key.split('-')
+ saved.rounds[i][j].forEach((team,k)=>team.forEach(x=>{
+ const r=rows[x],d=score[k]-score[1-k];r.g++;r.w+=Number(d>0);r.l+=Number(d<0);r.d+=d
+ }))
+ }
+ rows.sort((a,b)=>b.w-a.w||b.d-a.d)
+ document.getElementById('standings').innerHTML='<small>رتبه بر اساس تعداد برد و سپس تفاضل امتیاز است. بازی مساوی فقط در تعداد بازی‌ها لحاظ می‌شود.</small><table><thead><tr><th>بازیکن</th><th>بازی</th><th>برد</th><th>باخت</th><th>تفاضل</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.name)+'</td>'+[r.g,r.w,r.l,r.d].map(x=>'<td dir="ltr">'+fa(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function fresh(){
+ if(!confirm('جدول و نتایج فعلی با یک مسابقهٔ جدید جایگزین شوند؟'))return
+ saved=null;persist();names=[];fields.replaceChildren();change(0,0);edit()
+}
+function show(){
+ setup.hidden=true;board.hidden=false
+ board.innerHTML='<div class="numbers"><h2><bdi>Q&K · '+(single?'Single':'Double')+'</bdi></h2><button class="edit" onclick="edit()">تنظیمات</button></div><button class="rename" onclick="edit();roster.scrollIntoView()">ویرایش نام‌ها</button>'+summaryHTML()+'<section id="rank"><details><summary>رتبه‌بندی بازیکنان</summary><div id="standings"></div></details></section><small id="progress">'+statusText()+'</small><div class="tools"><select aria-label="فیلتر بازیکن" onchange="draw(+this.value)"><option value="-1">همهٔ بازیکنان</option>'+saved.names.map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')+'</select><button onclick="window.print()">چاپ / PDF</button></div><div id="games"></div><button class="edit" onclick="fresh()">مسابقات جدید</button>'
+ ranking();draw(-1)
+}
+function draw(filter){
+ const name=i=>'<bdi>'+esc(saved.names[i])+'</bdi>'
+ games.innerHTML=saved.rounds.map((round,i)=>{
+ const active=round.flat(2),done=saved.done.includes(i)
+ if(filter>=0&&!active.includes(filter))return ''
+ const idle=saved.names.map((_,j)=>j).filter(j=>!active.includes(j))
+ return '<h3 class="numbers">نوبت '+fa(i+1)+'<small>'+(done?'✓ انجام شد':fa(round.filter((_,j)=>saved.scores[i+'-'+j]).length)+' از '+fa(round.length)+' نتیجه')+'</small></h3><section>'+round.map((match,j)=>'<div class="court"><span class="tag">زمین '+fa(j+1)+'</span></div><div class="match">'+match.map(t=>'<div class="team">'+t.map(x=>filter===x?'<mark>'+name(x)+'</mark>':name(x)).join('<br>')+'</div>').join('<span class="versus">VS</span>')+'</div>'+scoring(i,j)).join('')+'</section>'+(idle.length?'<div class="rest">استراحت‌ این نوبت‌ • '+idle.map(name).join('، ')+'</div>':'')
+ }).join('')
+}
+switchGame(single);if(saved)show()
+</script></html>
