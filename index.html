@@ -108,7 +108,7 @@
 <g fill="#143357"><circle cx="-30" cy="-15" r="2.65"/><circle cx="-30" cy="-5" r="2.65"/><circle cx="-30" cy="5" r="2.65"/><circle cx="-20" cy="-25" r="2.65"/><circle cx="-20" cy="-15" r="2.65"/><circle cx="-20" cy="-5" r="2.65"/><circle cx="-20" cy="5" r="2.65"/><circle cx="-20" cy="15" r="2.65"/><circle cx="-10" cy="-35" r="2.65"/><circle cx="-10" cy="-25" r="2.65"/><circle cx="-10" cy="-15" r="2.65"/><circle cx="-10" cy="-5" r="2.65"/><circle cx="-10" cy="5" r="2.65"/><circle cx="-10" cy="15" r="2.65"/><circle cx="0" cy="-35" r="2.65"/><circle cx="0" cy="-25" r="2.65"/><circle cx="0" cy="-15" r="2.65"/><circle cx="0" cy="-5" r="2.65"/><circle cx="0" cy="5" r="2.65"/><circle cx="0" cy="15" r="2.65"/><circle cx="10" cy="-35" r="2.65"/><circle cx="10" cy="-25" r="2.65"/><circle cx="10" cy="-15" r="2.65"/><circle cx="10" cy="-5" r="2.65"/><circle cx="10" cy="5" r="2.65"/><circle cx="10" cy="15" r="2.65"/><circle cx="20" cy="-25" r="2.65"/><circle cx="20" cy="-15" r="2.65"/><circle cx="20" cy="-5" r="2.65"/><circle cx="20" cy="5" r="2.65"/><circle cx="20" cy="15" r="2.65"/><circle cx="30" cy="-15" r="2.65"/><circle cx="30" cy="-5" r="2.65"/><circle cx="30" cy="5" r="2.65"/></g>
 <path d="M-25 16L0 0L25 16" stroke="#153555" stroke-width="6" fill="none"/></g>
 <g transform="translate(54 120)rotate(24)"><circle r="18" fill="#dfff43"/><path d="M-11-14q15 14 0 28M11-14q-15 14 0 28" fill="none" stroke="#fff" stroke-width="2.5"/></g>
-</svg><b>Paddle</b><small id="paddleContinue" hidden>ادامهٔ مسابقات</small></button>
+</svg><b>Padel</b><small id="paddleContinue" hidden>ادامهٔ مسابقات</small></button>
 </div></div>
 <div id="sportNav" hidden><button onclick="goSports()">تغییر ورزش</button><b id="sportTitle" dir="ltr"></b></div>
 <div id="setup" hidden><div class="hero"><b>Q&amp;K</b><span id="sportCaption">BEACH TENNIS</span></div>
@@ -148,7 +148,7 @@ function goSports(){
 function chooseSport(key){
  activeSport=key;storageKey=sportKeys[key]
  const paddle=key==='paddle'
- sportTitle.textContent=paddle?'Paddle':'Beach Tennis'
+ sportTitle.textContent=paddle?'Padel':'Beach Tennis'
  sportCaption.textContent=sportTitle.textContent.toUpperCase()
  setup.classList.toggle('padel',paddle)
  document.querySelector('.padelPic')?.remove()
@@ -316,6 +316,10 @@ try{db=JSON.parse(localStorage.getItem(key))||{}}catch{}
 const state=()=>db[mode],round=()=>state().rounds[view],count=m=>m==='rank'?7:6
 const store=()=>{try{localStorage.setItem(key,JSON.stringify(db))}catch{warning='ذخیره در مرورگر ممکن نیست. با بستن صفحه اطلاعات از دست می‌رود.'}}
 const exists=()=>!!(db.ladder||db.rank)
+for(const tournament of Object.values(db))for(const r of tournament.rounds)for(const g of r.courts){
+ if(g.golden&&!g.done)g.done=true
+ delete g.golden
+}
 const shuffle=items=>{const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function create(m,names){
  const k=count(m),ids=Array.from({length:k},(_,i)=>i),order=[shuffle(ids),shuffle(ids.map(i=>i+k))]
@@ -328,10 +332,11 @@ function totals(s,limit=s.rounds.length){
  return p
 }
 const cross=(a,b)=>[[a[0],b[1]],[b[0],a[1]]]
+const hasDraw=r=>r.courts.some(g=>g.done&&g.score[0]===g.score[1])
 function generate(s){
  const idx=s.rounds.length,rest=s.rests.map(a=>a[idx]).filter(x=>x!=null)
  let pairs
- if(idx===0||s.m==='rank'){
+ if(idx===0||s.m==='rank'||hasDraw(s.rounds[idx-1])){
  const p=totals(s),[right,left]=s.order.map(side=>side.filter(x=>!rest.includes(x)).sort((a,b)=>p[b].points-p[a].points))
  pairs=[0,2,4].map(i=>cross([right[i],left[i]],[right[i+1],left[i+1]]))
  }else{
@@ -350,27 +355,26 @@ function expire(r){
  if(!r.end||secs(r)||r.expired||finished(r))return false
  r.expired=true
  for(const g of r.courts)if(!g.done){
- if(g.score[0]===g.score[1])g.golden=true
- else g.done=true
+ g.done=true
  }
  return true
 }
 function point(g,k){
  if(g.done)return
  g.score[k]++
- if(g.score[k]===24||g.golden)g.done=true
+ if(g.score[k]===24)g.done=true
 }
 const button=(text,cmd,cls='',disabled=false)=>'<button type="button" class="'+cls+'" data-pad="'+cmd+'" '+(disabled?'disabled':'')+'>'+text+'</button>'
 const who=id=>'<bdi>'+esc(state().names[id])+'</bdi>'
-const back=()=>'<div class="numbers"><button data-pad="menu">مدل‌های پدل</button><b dir="ltr">Paddle</b></div>'
+const back=()=>'<div class="numbers"><button data-pad="menu">مدل‌های پدل</button><b dir="ltr">Padel</b></div>'
 function draw(html){root.innerHTML=html+'<p class="padError" role="alert">'+warning+'</p>'}
 function menu(){
  stage='menu';mode=null;goSports();sports.hidden=true;root.hidden=false
- draw('<div class="numbers">'+button('تغییر ورزش','sports')+'<b dir="ltr">Paddle</b></div><h2>مدل مسابقات پدل</h2>'+['rank','ladder'].map(m=>button('<span class="padBadge">'+fa(count(m))+' راند</span><strong>'+modes[m]+'</strong><small>'+(m==='rank'?'۱۴ نفر · ۷ نفر در هر ساید · یک راند استراحت':'۱۲ نفر · ۶ نفر در هر ساید · تغییر ضربدری یار')+'</small>'+(db[m]?'<em>'+(complete(db[m])?'مشاهدهٔ نتایج نهایی':'ادامهٔ راند '+fa(db[m].rounds.length))+'</em>':''),'pick '+m,'padChoice')).join('')+button('<strong dir="ltr">Q&K</strong><small>مسابقات قبلی، انفرادی و دو به دو با شمارش ست</small>','classic','padChoice')+'<p class="note">هر مدل جدول و نتایج جداگانه دارد.</p>')
+ draw('<div class="numbers">'+button('تغییر ورزش','sports')+'<b dir="ltr">Padel</b></div><h2>مدل مسابقات پدل</h2>'+['rank','ladder'].map(m=>button('<span class="padBadge">'+fa(count(m))+' راند</span><strong>'+modes[m]+'</strong><small>'+(m==='rank'?'۱۴ نفر · ۷ نفر در هر ساید · یک راند استراحت':'۱۲ نفر · ۶ نفر در هر ساید · تغییر ضربدری یار')+'</small>'+(db[m]?'<em>'+(complete(db[m])?'مشاهدهٔ نتایج نهایی':'ادامهٔ راند '+fa(db[m].rounds.length))+'</em>':''),'pick '+m,'padChoice')).join('')+button('<strong dir="ltr">Q&K</strong><small>مسابقات قبلی، انفرادی و دو به دو با شمارش ست</small>','classic','padChoice')+'<p class="note">هر مدل جدول و نتایج جداگانه دارد.</p>')
  scrollTo(0,0)
 }
 function rules(m){
- return '<details class="padRules"><summary>قوانین و نحوهٔ چیدمان</summary>راند اول قرعه‌کشی می‌شود. هر تیم یک بازیکن راست و یک بازیکن چپ دارد. هر رالی یک پوینت است. بازی با رسیدن یک تیم به ۲۴ یا پس از ۱۴ دقیقه تمام می‌شود. اگر زمان با تساوی تمام شود، یک رالی طلایی برنده را تعیین می‌کند.<p>'+(m==='rank'?'برنامهٔ دو ساعته شامل ۷ راند ۱۴ دقیقه‌ای و ۲۲ دقیقه برای جابه‌جایی و وقفه‌هاست. قرعهٔ استراحت هر ساید یک‌بار تعیین می‌شود. از راند دوم پس از کنار گذاشتن نفرات استراحت، ۶ بازیکن فعال هر ساید بر اساس مجموع پوینت مرتب می‌شوند. در زمین‌های ۱ تا ۳، رتبه‌های ۱ و ۲، ۳ و ۴ و ۵ و ۶ با ساید مقابل ضربدری جفت می‌شوند. در امتیاز برابر، قرعهٔ اولیه فقط چیدمان را تعیین می‌کند.':'برنده‌های زمین ۱ و ۲ به زمین ۱، بازنده‌های زمین ۱ و برنده‌های زمین ۳ به زمین ۲ و بازنده‌های زمین ۲ و ۳ به زمین ۳ می‌روند. دو تیم هر زمین بازیکنان چپ را با هم عوض می‌کنند.')+'</p>هر بازیکن تمام پوینت‌های تیم خود را می‌گیرد. رتبه فقط بر اساس مجموع پوینت بازی‌های پایان‌یافته است. نفرات هم‌امتیاز رتبهٔ مشترک دارند.</details>'
+ return '<details class="padRules"><summary>قوانین و نحوهٔ چیدمان</summary>راند اول قرعه‌کشی می‌شود. هر تیم یک بازیکن راست و یک بازیکن چپ دارد. هر رالی یک پوینت است. بازی با رسیدن یک تیم به ۲۴ یا پس از ۱۴ دقیقه تمام می‌شود. با پایان زمان، نتیجهٔ مساوی ثبت می‌شود و هر دو تیم همان پوینت‌های خود را می‌گیرند.<p>'+(m==='rank'?'برنامهٔ دو ساعته شامل ۷ راند ۱۴ دقیقه‌ای و ۲۲ دقیقه برای جابه‌جایی و وقفه‌هاست. قرعهٔ استراحت هر ساید یک‌بار تعیین می‌شود. از راند دوم پس از کنار گذاشتن نفرات استراحت، ۶ بازیکن فعال هر ساید بر اساس مجموع پوینت مرتب می‌شوند. در زمین‌های ۱ تا ۳، رتبه‌های ۱ و ۲، ۳ و ۴ و ۵ و ۶ با ساید مقابل ضربدری جفت می‌شوند. در امتیاز برابر، قرعهٔ اولیه فقط چیدمان را تعیین می‌کند.':'اگر حتی یک زمین مساوی شود، راند بعد هر سه زمین بر اساس مجموع پوینت‌های انفرادی همهٔ راندهای انجام‌شده چیده می‌شوند. در هر ساید، رتبه‌های ۱ و ۲، ۳ و ۴ و ۵ و ۶ با ساید مقابل ضربدری جفت می‌شوند. در صورت برابری مجموع پوینت، ترتیب قرعهٔ اولیه فقط چیدمان را تعیین می‌کند. در راند بدون تساوی، برنده‌های زمین ۱ و ۲ به زمین ۱، بازنده‌های زمین ۱ و برنده‌های زمین ۳ به زمین ۲ و بازنده‌های زمین ۲ و ۳ به زمین ۳ می‌روند. دو تیم هر زمین بازیکنان چپ را با هم عوض می‌کنند.')+'</p>هر بازیکن تمام پوینت‌های تیم خود را می‌گیرد. رتبه فقط بر اساس مجموع پوینت بازی‌های پایان‌یافته است. نفرات هم‌امتیاز رتبهٔ مشترک دارند.</details>'
 }
 function setupPad(){
  stage='setup';const k=count(mode)
@@ -402,20 +406,21 @@ function drawRound(){
  if(expire(r))store()
  const past=!last,ready=finished(r)
  const cards=r.courts.map((g,i)=>{
- let status=g.done?'پایان بازی':g.golden?'رالی طلایی':r.end?'در حال بازی':'آماده'
- return '<section class="padCourt"><div class="numbers"><b>زمین '+fa(i+1)+'</b><span class="tag">'+status+'</span></div><div class="padGrid">'+g.teams.map(([right,left],k)=>'<div class="padTeam '+(g.done&&g.score[k]>g.score[1-k]?'won':'')+'"><div><small>راست</small>'+who(right)+'</div><div><small>چپ</small>'+who(left)+'</div><strong>'+fa(g.score[k])+'</strong>'+(!g.done&&(r.end||g.golden)?button(g.golden?'برد رالی طلایی':'افزودن پوینت','add '+i+' '+k,'padPoint'):'')+'</div>').join('')+'</div>'+button(g.done?'ویرایش نتیجه':g.golden?'اصلاح پوینت‌ها':'ثبت دستی نتیجه','score '+i,'padLink')+'</section>'
+ let status=g.done?(g.score[0]===g.score[1]?'مساوی':'پایان بازی'):r.end?'در حال بازی':'آماده'
+ return '<section class="padCourt"><div class="numbers"><b>زمین '+fa(i+1)+'</b><span class="tag">'+status+'</span></div><div class="padGrid">'+g.teams.map(([right,left],k)=>'<div class="padTeam '+(g.done&&g.score[k]>g.score[1-k]?'won':'')+'"><div><small>راست</small>'+who(right)+'</div><div><small>چپ</small>'+who(left)+'</div><strong>'+fa(g.score[k])+'</strong>'+(!g.done&&r.end?button('افزودن پوینت','add '+i+' '+k,'padPoint'):'')+'</div>').join('')+'</div>'+button(g.done?'ویرایش نتیجه':'ثبت دستی نتیجه','score '+i,'padLink')+'</section>'
  }).join('')
  draw(back()+'<h2>'+modes[mode]+'</h2><div class="padTabs">'+s.rounds.map((_,i)=>button(fa(i+1),'view '+i,i===view?'sel':'')).join('')+'</div><div class="padClock"><b>راند '+fa(view+1)+' از '+fa(count(mode))+'</b>'+(ready?'<strong>پایان راند</strong>':!r.end?button('شروع ۱۴ دقیقه','start','clockStart'):'<strong dir="ltr" id="padTime">'+time(secs(r))+'</strong>')+'</div>'+
  (s.m==='rank'&&s.started&&!complete(s)?'<small>پایان برنامهٔ دوساعته · '+new Date(s.started+7200000).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',hour12:false})+'</small>':'')+
  (r.rest.length?'<p class="padRest">استراحت این راند · '+r.rest.map(who).join(' و ')+'</p>':'')+
  (!ready?'<small>'+(r.end?'هر سه زمین زمان مشترک دارند. پوینت هر رالی را به تیم برنده اضافه کنید.':'زمان‌سنج را برای هر سه زمین شروع کنید یا نتیجهٔ نهایی هر زمین را دستی ثبت کنید.')+'</small>':'')+
+ (mode==='ladder'&&view<5&&hasDraw(r)?'<p class="padRest">به دلیل تساوی، هر سه زمین راند بعد بر اساس مجموع پوینت هر بازیکن در ساید خودش چیده می‌شوند.</p>':'')+
  awards(s)+standings(s)+cards+(past?button('نمایش راند جاری','view '+(s.rounds.length-1),'primary'):complete(s)?'<p class="padBanner">مسابقات پایان یافت · نتایج نهایی بالای صفحه</p>':button('ساخت راند '+fa(view+2),'next','primary',!ready))+
  rules(mode)+button('مسابقات جدید','restart','padLink danger'))
 }
 function refresh(){store();drawRound()}
 function openResult(i){
  const g=round().courts[i],dialog=document.getElementById('padDialog')
- dialog.innerHTML='<form><h2>راند '+fa(view+1)+' · زمین '+fa(i+1)+'</h2><small>پوینت هر تیم را از ۰ تا ۲۴ وارد کنید.</small>'+g.teams.map((team,k)=>'<label>'+team.map(who).join(' و ')+'<input required inputmode="numeric" maxlength="2" value="'+g.score[k]+'"></label>').join('')+'<p class="padError" role="alert"></p><button class="primary">ثبت پایان بازی</button><div class="actions">'+(round().end&&secs(round())>0?'<button type="button" id="padAdjust">اصلاح در حین بازی</button>':'')+'<button type="button" id="padCancel">انصراف</button></div></form>'
+ dialog.innerHTML='<form><h2>راند '+fa(view+1)+' · زمین '+fa(i+1)+'</h2><small>پوینت هر تیم را از ۰ تا ۲۴ وارد کنید. در پایان زمان، مساوی تا ۲۳–۲۳ مجاز است.</small>'+g.teams.map((team,k)=>'<label>'+team.map(who).join(' و ')+'<input required inputmode="numeric" maxlength="2" value="'+g.score[k]+'"></label>').join('')+'<p class="padError" role="alert"></p><button class="primary">ثبت پایان بازی</button><div class="actions">'+(round().end&&secs(round())>0?'<button type="button" id="padAdjust">اصلاح در حین بازی</button>':'')+'<button type="button" id="padCancel">انصراف</button></div></form>'
  const save=final=>{
  const v=Array.from(dialog.querySelectorAll('input'),el=>el.value.trim().replace(/[۰-۹٠-٩]/g,x=>x.charCodeAt(0)%16))
  const error=t=>dialog.querySelector('p').textContent=t
@@ -427,7 +432,7 @@ function openResult(i){
  if(final&&g.done&&g.score.every((x,j)=>x===a[j])){dialog.close();return}
  if(view<s.rounds.length-1&&!confirm('تغییر نتیجه، چیدمان و نتایج تمام راندهای بعدی را حذف می‌کند. ادامه می‌دهید؟'))return
  s.rounds.length=view+1
- g.score=a;g.golden=final&&a[0]===a[1];g.done=(final&&!g.golden)||Math.max(...a)===24
+ g.score=a;g.done=final||Math.max(...a)===24
  dialog.close();refresh()
  }
  dialog.querySelector('form').onsubmit=e=>{e.preventDefault();save(true)}
