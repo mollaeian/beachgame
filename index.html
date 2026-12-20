@@ -66,7 +66,7 @@
 .prizes{background:#fff1cc;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}.padTeam,.padCourt{overflow-wrap:anywhere}.padTabs button{font-size:15px}#padApp #padRanks tbody tr:first-child{background:#fff7dd}
 #padExport{width:min(96vw,590px);max-height:92dvh;padding:14px;overflow:auto}#padExport img{display:block;width:100%;height:auto;border-radius:10px}#padExport a{display:block;background:#102944;color:white;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:bold}#padExport small{margin:10px 0}#padExport .numbers{position:sticky;top:-14px;background:white;padding:8px 0}.exportPad{margin:12px 0}@media print{.exportPad,#padExport{display:none!important}}#gameLog{max-height:85dvh;overflow:auto}#gameLog details{padding:12px 0;border-bottom:1px solid #dae4ed}#gameLog summary{cursor:pointer;font-weight:bold}#logBody,h2{overflow-wrap:anywhere}.gameTitle{display:block;font-weight:bold;margin:16px 0}.gameTitle input,#padDialog select{display:block;width:100%;margin:8px 0 16px}.watch{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.watch strong{font:700 26px monospace;color:#163957}.watch button{background:#dff5f1;color:#15475b}@media print{button[onclick="showLog()"]{display:none}}.gameTitle input.matchName{width:100%;text-align:start;font-size:16px} .courtTitle{display:block;overflow-wrap:anywhere;text-align:center;padding:5px}</style>
 <button id="intro" aria-label="Beach Game، ورود به انتخاب ورزش" onclick="endIntro()"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg><strong>Beach Game</strong></button>
-<main><header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg>Beach Game</div><div class="topTools" id="toolsBar" hidden><button aria-label="راهنما" onclick="help.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v.6M12 17v.1"/></svg></button><button class="manageBtn" onclick="openManage()" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>مدیریت بازی</button></div></header><div style="text-align:left"><button onclick="showLog()">سابقهٔ مسابقات</button></div>
+<main><header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg>Beach Game</div><div class="topTools" id="toolsBar" hidden><button aria-label="راهنما" onclick="help.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v.6M12 17v.1"/></svg></button><button class="manageBtn" onclick="padApp.hidden?openManage():Pad.manageGame()" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>مدیریت بازی</button></div></header><div style="text-align:left"><button onclick="showLog()">سابقهٔ مسابقات</button></div>
 <dialog id="gameLog" aria-label="سابقهٔ مسابقات"><div class="numbers"><h2>سابقهٔ مسابقات</h2><button onclick="gameLog.close()">بستن</button></div><div id="logBody"></div></dialog>
 <dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle">مدیریت بازی</h2>
 <div id="choices">
@@ -148,6 +148,7 @@ function goSports(){
 }
 function chooseSport(key){
  if(key!=='beach')return Pad.menu()
+ toolsBar.firstElementChild.hidden=false
  activeSport=key;storageKey=sportKeys[key]
  sportTitle.textContent='Beach Tennis'
  sportCaption.textContent='BEACH TENNIS'
@@ -449,7 +450,10 @@ function advance(s){s.rounds.push(generate(s));view++;refresh();scrollTo(0,0)}
 const button=(text,cmd,cls='',disabled=false)=>'<button type="button" class="'+cls+'" data-pad="'+cmd+'" '+(disabled?'disabled':'')+'>'+text+'</button>'
 const who=id=>'<bdi>'+esc(state().names[id])+'</bdi>'
 const back=()=>'<div class="numbers"><button data-pad="menu">مدل‌های پدل</button><b dir="ltr">Padel</b></div>'
-function draw(html){root.innerHTML=html+'<p class="padError" role="alert">'+warning+'</p>'}
+function draw(html){
+ toolsBar.hidden=stage==='menu'
+ toolsBar.firstElementChild.hidden=true
+ root.innerHTML=html+'<p class="padError" role="alert">'+warning+'</p>'}
 function menu(){
  stage='menu';mode=null;goSports();sports.hidden=true;root.hidden=false
  draw('<div class="numbers">'+button('تغییر ورزش','sports')+'<b dir="ltr">Padel</b></div><h2>مدل مسابقات پدل</h2>'+['rank','ladder'].map(m=>button('<span class="padBadge">'+fa(count(m))+' راند</span><strong>'+modes[m]+'</strong><small>'+(m==='rank'?'۱۴ نفر · ۷ نفر در هر ساید · یک راند استراحت':'۱۲ نفر · ۶ نفر در هر ساید · تغییر ضربدری یار')+'</small>'+(db[m]?'<em>'+(complete(db[m])?'مشاهدهٔ نتایج نهایی':'ادامهٔ راند '+fa(db[m].rounds.length))+'</em>':''),'pick '+m,'padChoice')).join('')+'<p class="note">هر مدل جدول و نتایج جداگانه دارد.</p>')
@@ -563,7 +567,7 @@ function drawRound(){
  (!ready?'<small>هر زمین زمان‌سنج مستقل دارد. شروع هم‌زمان، ساعت‌های متوقف را به‌کار می‌اندازد.</small>':'')+
  (mode==='ladder'&&view<5&&hasDraw(r)?'<p class="padRest">به دلیل تساوی، هر سه زمین راند بعد بر اساس مجموع پوینت هر بازیکن در ساید خودش چیده می‌شوند.</p>':'')+
  awards(s)+standings(s)+cards+(past?button('نمایش راند جاری','view '+(s.rounds.length-1),'primary'):complete(s)?'<p class="padBanner">مسابقات پایان یافت · نتایج نهایی بالای صفحه</p>':button('ساخت راند '+fa(view+2),'next','primary',!ready))+
- rules(mode)+button('ریست بازی','resetTournament','padLink danger')+button('مسابقات جدید','restart','padLink'))
+ rules(mode))
 }
 function refresh(){store();drawRound()}
 function openResult(i){
@@ -590,6 +594,37 @@ function openResult(i){
  const adjust=dialog.querySelector('#padAdjust');if(adjust)adjust.onclick=()=>save(false)
  dialog.showModal();dialog.querySelector("input[inputmode]").select()
 }
+function manageGame(){
+ const s=state(),dlg=document.getElementById('padDialog')
+ const options=[
+ ['پاک کردن نتایج','عنوان، نام‌ها و قرعهٔ اول حفظ می‌شوند.','نتایج فعلی در سابقه ذخیره می‌شوند. مسابقه از راند اول با امتیاز صفر و زمان ۱۴ دقیقه برای هر زمین شروع می‌شود.','ریست بازی'],
+ ['مسابقات جدید','با همین بازیکنان به تنظیمات مسابقه برگردید.','مسابقهٔ فعلی در سابقه ذخیره می‌شود. می‌توانید نام‌ها را ویرایش کنید و قرعهٔ جدید بکشید.','شروع مجدد'],
+ ['پاک کردن همه اطلاعات','حذف عنوان، نام‌ها و نتایج مسابقهٔ فعلی','اطلاعات فعلی این مدل بدون بایگانی حذف می‌شود. سوابق قبلی و سایر مسابقات دست‌نخورده می‌مانند.','حذف همه']
+ ]
+ dlg.innerHTML='<h2>مدیریت بازی پدل</h2><small>'+modes[mode]+'</small>'+options.map(([title,hint],i)=>'<button class="option '+(i===2?'danger':'')+'" '+(!s&&i!==2?'disabled':'')+'>'+title+'<small>'+hint+'</small></button>').join('')+'<div class="actions"><button>بستن</button></div>'
+ dlg.querySelector('.actions button').onclick=()=>dlg.close()
+ dlg.querySelectorAll('.option').forEach((btn,i)=>btn.onclick=()=>{
+ const [title,,message,label]=options[i]
+ dlg.innerHTML='<h2>'+title+'</h2><p>'+message+'</p><p class="padError" role="alert"></p><div class="actions"><button>انصراف</button><button class="danger">'+label+'</button></div>'
+ const [cancel,apply]=dlg.querySelectorAll('button')
+ cancel.onclick=()=>dlg.close();cancel.focus()
+ apply.onclick=()=>{
+ if(s&&i!==2){
+ expire(s.rounds.at(-1))
+ if(!archiveGame(s))return
+ }
+ const next={...db}
+ if(i===0)next[mode]=resetTournament(s)
+ else delete next[mode]
+ try{localStorage.setItem(key,JSON.stringify(next))}
+ catch{dlg.querySelector('.padError').textContent='مرورگر اجازهٔ ذخیره نداد. مسابقهٔ فعلی حفظ شد.';return}
+ db=next;dlg.close();view=0
+ if(i===0){drawRound();scrollTo(0,0)}
+ else{draft[mode]=i===1?s.names.slice():[];setupPad()}
+ }
+ })
+ dlg.showModal()
+}
 root.onclick=e=>{
  const b=e.target.closest('[data-pad]');if(!b)return
  const [cmd,arg,side]=b.dataset.pad.split(' '),i=Number(arg)
@@ -608,19 +643,6 @@ root.onclick=e=>{
  const s=state(),r=round()
  if(cmd==='png'){downloadTable(s);return}
  if(cmd==='view'){view=i;drawRound();scrollTo(0,0);return}
- if(cmd==='resetTournament'){
- if(!confirm('مسابقهٔ فعلی در سابقه ذخیره شود و از راند اول شروع کنید؟ عنوان، بازیکنان و قرعهٔ اول حفظ می‌شوند. امتیازها صفر و زمان هر زمین به ۱۴ دقیقه برمی‌گردد.'))return
- expire(s.rounds.at(-1))
- if(!archiveGame(s))return
- const next=resetTournament(s)
- try{localStorage.setItem(key,JSON.stringify({...db,[mode]:next}))}
- catch{window.alert('ریست ذخیره نشد. مسابقهٔ فعلی همچنان برقرار است.');return}
- db[mode]=next;view=0;drawRound();scrollTo(0,0);return
- }
- if(cmd==='restart'){
- if(!confirm('مسابقه در سابقه ذخیره و اسامی برای مسابقهٔ جدید حفظ شوند؟')||!archiveGame(s))return
- draft[mode]=s.names.slice();delete db[mode];store();setupPad();return
- }
  if(cmd==='score'){openResult(i);return}
  if(['start','toggle','reset','add'].includes(cmd)){
  if(cmd==='reset'&&!confirm('زمان این زمین به ۱۴ دقیقه برگردد؟ امتیازها حفظ می‌شوند.'))return
@@ -646,7 +668,7 @@ setInterval(()=>{
  }
  if(stage==='round'&&!root.hidden){root.querySelectorAll('[data-clock]').forEach(el=>el.textContent=time(secs(round().courts[+el.dataset.clock])))}
 },500)
-return {menu,exists,rankGroups}
+return {menu,exists,rankGroups,manageGame}
 })()
 
 goSports()
