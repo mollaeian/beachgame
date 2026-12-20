@@ -6,7 +6,7 @@
 @media print{header button,.tools,h3 button,.edit{display:none}section,h3{break-inside:avoid}h3{break-after:avoid}body{background:white}}
 .score{width:100%;margin-bottom:12px;background:#eff7fb;border:0;color:#115379}.score.done{background:#d5f8e6;color:#146148}#result label{display:flex;align-items:center;justify-content:space-between;margin:16px 0;gap:12px;overflow-wrap:anywhere}#result input{width:82px;flex-shrink:0;text-align:center;font-size:20px}.actions{display:flex;gap:8px;margin-top:12px;justify-content:space-between}table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;margin-bottom:12px}th,td{padding:9px 3px;border-bottom:1px solid #e3eaf1}td:first-child{max-width:95px;overflow-wrap:anywhere}tbody tr:first-child{background:#fff5da}.edit{font-size:14px}#rank summary{font-weight:bold;font-size:16px}#rank{margin-bottom:10px}#result{max-height:90dvh}#warn{color:#af3718}
 .mode{display:flex;gap:5px;padding:4px;background:#eef3f8;border-radius:16px;margin:10px 0 15px;direction:ltr}.mode button{flex:1;background:transparent;border:0;line-height:1.35}.mode button[aria-pressed=true]{background:#102944;color:white}.mode small{color:inherit;font-weight:400}.modeTitle{display:block;padding-top:14px;font-weight:bold}
-#roster{border-top:1px solid #e8edf3;scroll-margin-top:12px}#fields{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#fields label{font-size:14px;color:#425870}#fields input{display:block;color:#102944;margin-top:3px;font-size:16px;padding:10px}#fields input:focus{outline:2px solid teal}.rename{width:100%;margin:6px auto 0;color:#086878}@media print{.rename{display:none}}</style>
+#roster{border-top:1px solid #e8edf3;scroll-margin-top:12px}#fields{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#fields label{font-size:14px;color:#425870}#fields input{display:block;color:#102944;margin-top:3px;font-size:16px;padding:10px}#fields input:focus{outline:2px solid teal}.rename{width:100%;margin:6px auto 0;color:#086878}@media print{.rename{display:none}}#standings{overflow-x:auto}#standings th{line-height:1.5}#standings td:first-child{min-width:55px}#standings td:last-child{font-weight:bold;color:#086878}.pending{background:#fff1cf;color:#744209}#legacyMsg:empty{display:none}</style>
 <main><header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg>Beach Game</div><button aria-label="راهنما" onclick="help.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v.6M12 17v.1"/></svg></button></header>
 <div id="setup"><div class="hero"><b>Q&amp;K</b><span>BEACH TENNIS</span></div>
 <h2>تنظیمات مسابقه</h2><section><span class="modeTitle">نوع مسابقه</span><div class="mode" role="group" aria-label="نوع مسابقه"><button id="doubleBtn" onclick="switchGame(false)">Double<small>دو به دو</small></button><button id="singleBtn" onclick="switchGame(true)">Single<small>یک به یک</small></button></div>
@@ -18,7 +18,7 @@
 <p class="note" id="ruleText">هر بازیکن دقیقاً یک‌بار با هر نفر هم‌تیمی می‌شود.</p></div>
 <div id="board" hidden></div></main>
 <dialog id="help"><h2>راهنمای <bdi>Q&K</bdi></h2>ابتدا نوع مسابقه، سپس تعداد زمین‌ها و بعد تعداد بازیکنان را انتخاب کنید. اگر نامی وارد نکنید، شمارهٔ بازیکن نمایش داده می‌شود.<p>در حالت Single هر دو بازیکن دقیقاً یک‌بار مقابل هم بازی می‌کنند. حداقل دو نفر لازم است.</p><p>در حالت Double هر مسابقه دو زوج دارد، پس تعداد کل زوج‌ها باید زوج باشد. برای همین فقط مضرب‌های ۴ و یک نفر بیشتر از آن‌ها قابل انتخاب‌اند. هر نفر با همه یک‌بار هم‌تیمی می‌شود. حریف‌ها ممکن است تکرار شوند. برای هر زمین، نتیجه را با نام بازیکنان ثبت کنید. با ثبت همهٔ نتایج یک نوبت، آن نوبت پایان می‌یابد. اگر زمین کافی نباشد، بازی‌ها در چند نوبت برگزار می‌شوند.</p><button class="primary" onclick="help.close()">متوجه شدم</button></dialog>
-<dialog id="result"><form id="scoreform"><h2 id="matchTitle"></h2>
+<dialog id="result"><form id="scoreform"><h2 id="matchTitle"></h2><strong>تعداد ست‌های بردهٔ هر طرف</strong><small>مثلاً برای برد دو ست به یک، ۲ و ۱ وارد کنید.</small><p id="legacyMsg" class="pending"></p>
 <label><span id="teamA"></span><input id="aScore" inputmode="numeric" required maxlength="4" placeholder="۰"></label>
 <label><span id="teamB"></span><input id="bScore" inputmode="numeric" required maxlength="4" placeholder="۰"></label>
 <p id="warn" role="alert"></p><button class="primary">ذخیرهٔ نتیجه</button><div class="actions"><button type="button" onclick="result.close()">انصراف</button><button type="button" id="removeScore" onclick="clearResult()">حذف نتیجه</button></div></form></dialog>
@@ -26,7 +26,7 @@
 const doublesList=Array.from({length:32},(_,i)=>4*(1+(i>>1))+i%2),fa=x=>x.toLocaleString('fa-IR'),def=i=>'بازیکن '+fa(i+1),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let single=false,nums,capacity,c=2,n=8,names=[],saved=null
 try{saved=JSON.parse(localStorage.beachQK||'null')}catch{}
-if(saved){single=!!saved.single;saved.scores??={};c=saved.c;n=saved.n;names=saved.names.slice()}
+if(saved){single=!!saved.single;saved.scores??={};saved.pending??=Object.keys(saved.scores);c=saved.c;n=saved.n;names=saved.names.slice()}
 function summaryHTML(){return '<article>'+[[Math.ceil(Math.floor(n/capacity)/c)*(n%2?n:n-1),'نوبت'],[n*(n-1)/capacity,'مسابقه'],[n-1,'بازی هر نفر']].map(([x,s])=>'<div><b>'+fa(x)+'</b>'+s+'</div>').join('')+'</article>'}
 function switchGame(isSingle){
  single=isSingle;capacity=single?2:4
@@ -57,7 +57,7 @@ function make(){
  if(new Set(list).size<n){document.getElementById('alert').textContent='برای تشخیص بازیکنان، نام‌های متفاوت وارد کنید.';const el=fields.querySelectorAll('input')[list.findIndex((v,i)=>list.indexOf(v)!==i)];el.setCustomValidity('نام تکراری است. نام دیگری وارد کنید.');el.reportValidity();el.oninput=()=>{el.setCustomValidity('');names[+el.name.slice(6)]=el.value};return}
  if(saved&&!!saved.single===single&&saved.n===n&&saved.c===c)saved.names=list
  else{if((saved?.done.length||Object.keys(saved?.scores||{}).length)&&!confirm('جدول جدید جایگزین جدول و وضعیت بازی‌های قبلی شود؟'))return
- saved={c,n,single,names:list,rounds:single?singles(n,c):schedule(n,c),done:[],scores:{}}}
+ saved={c,n,single,names:list,rounds:single?singles(n,c):schedule(n,c),done:[],scores:{},pending:[]}}
  persist();show();scrollTo(0,0)
 }
 function edit(){change(0,0);board.hidden=true;setup.hidden=false;scrollTo(0,0)}
@@ -69,6 +69,7 @@ function openScore(i,j){
  const teams=saved.rounds[i][j],score=saved.scores[i+'-'+j]
  ;[teamA,teamB].forEach((el,k)=>el.textContent=teams[k].map(x=>saved.names[x]).join(' و '))
  aScore.value=score?.[0]??'';bScore.value=score?.[1]??'';removeScore.hidden=!score;warn.textContent=''
+ legacyMsg.textContent=saved.pending.includes(i+'-'+j)?'نتیجهٔ قبلی را بررسی کنید. اگر اعداد تعداد ست‌ها هستند، ذخیره را بزنید. در غیر این صورت تعداد ست‌ها را جایگزین کنید.':''
  result.showModal()
 }
 function clearResult(){
@@ -76,6 +77,7 @@ function clearResult(){
 }
 function updateResult(value){
  const i=selectedRound,j=selectedCourt,key=i+'-'+j
+ saved.pending=saved.pending.filter(x=>x!==key)
  if(value)saved.scores[key]=value
  else delete saved.scores[key]
  saved.done=saved.done.filter(x=>x!==i)
@@ -90,19 +92,24 @@ scoreform.onsubmit=e=>{
  updateResult(values.map(Number))
 }
 function scoring(i,j){
+ if(saved.pending.includes(i+'-'+j))return '<button class="score pending" onclick="openScore('+i+','+j+')">نتیجهٔ قبلی | تأیید ست‌ها</button>'
  let score=saved.scores[i+'-'+j]
- return '<button class="score '+(score?'done':'')+'" onclick="openScore('+i+','+j+')">'+(score?'سمت راست '+fa(score[0])+' · سمت چپ '+fa(score[1])+' | ویرایش':'ثبت نتیجه')+'</button>'
+ return '<button class="score '+(score?'done':'')+'" onclick="openScore('+i+','+j+')">'+(score?'راست '+fa(score[0])+' ست · چپ '+fa(score[1])+' ست'+' | ویرایش':'ثبت نتیجه')+'</button>'
 }
-function ranking(){
- const rows=saved.names.map(name=>({name,g:0,w:0,l:0,d:0}))
+function computeStandings(saved){
+ const rows=saved.names.map(name=>({name,g:0,w:0,l:0,won:0,lost:0,d:0,unverified:false}))
  for(const [key,score] of Object.entries(saved.scores)){
  const [i,j]=key.split('-')
  saved.rounds[i][j].forEach((team,k)=>team.forEach(x=>{
- const r=rows[x],d=score[k]-score[1-k];r.g++;r.w+=Number(d>0);r.l+=Number(d<0);r.d+=d
+ const r=rows[x],d=score[k]-score[1-k];r.g++;r.w+=Number(d>0);r.l+=Number(d<0);if(saved.pending.includes(key)){r.unverified=true;return}
+ r.won+=score[k];r.lost+=score[1-k];r.d=r.won-r.lost
  }))
  }
- rows.sort((a,b)=>b.w-a.w||b.d-a.d)
- document.getElementById('standings').innerHTML='<small>رتبه بر اساس تعداد برد و سپس تفاضل امتیاز است. بازی مساوی فقط در تعداد بازی‌ها لحاظ می‌شود.</small><table><thead><tr><th>بازیکن</th><th>بازی</th><th>برد</th><th>باخت</th><th>تفاضل</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.name)+'</td>'+[r.g,r.w,r.l,r.d].map(x=>'<td dir="ltr">'+fa(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ return rows.sort((a,b)=>b.w-a.w||(saved.pending.length?0:b.d-a.d))
+}
+function ranking(){
+ const rows=computeStandings(saved)
+ document.getElementById('standings').innerHTML=(saved.pending.length?'<p class="pending">برای محاسبهٔ تفاضل، تعداد ست‌های '+fa(saved.pending.length)+' مسابقهٔ قبلی را تأیید کنید. فعلاً رتبه فقط بر اساس تعداد برد است.</p>':'')+'<small>رتبه بر اساس تعداد برد و سپس تفاضل ست است. تفاضل برابر است با تعداد ست‌های برده منهای ست‌های باخته.</small><table><thead><tr><th>بازیکن</th><th>بازی</th><th>برد</th><th>باخت</th><th>ست برده</th><th>ست باخته</th><th>تفاضل ست</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.name)+'</td>'+[r.g,r.w,r.l,...(r.unverified?['—','—','—']:[r.won,r.lost,r.d])].map(x=>'<td dir="ltr">'+fa(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 }
 function fresh(){
  if(!confirm('جدول و نتایج فعلی با یک مسابقهٔ جدید جایگزین شوند؟'))return
