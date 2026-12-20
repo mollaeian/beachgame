@@ -383,6 +383,12 @@ function create(m,names){
  const s={m,names,order,rests:m==='rank'?[shuffle(order[0]),shuffle(order[1])]:[[],[]],rounds:[]}
  s.rounds.push(generate(s));return s
 }
+function resetTournament(s){
+ const first=s.rounds[0]
+ const courts=first.courts.map(({teams,title})=>({teams,title,score:[0,0],done:false}))
+ return {m:s.m,names:s.names,title:s.title,created:Date.now(),order:s.order,rests:s.rests,
+ rounds:[{rest:first.rest,courts}]}
+}
 function totals(s,limit=s.rounds.length){
  const p=s.names.map(()=>({points:0,games:0}))
  for(const r of s.rounds.slice(0,limit))for(const g of r.courts)if(g.done)g.teams.forEach((team,i)=>team.forEach(id=>{p[id].points+=g.score[i];p[id].games++}))
@@ -557,7 +563,7 @@ function drawRound(){
  (!ready?'<small>هر زمین زمان‌سنج مستقل دارد. شروع هم‌زمان، ساعت‌های متوقف را به‌کار می‌اندازد.</small>':'')+
  (mode==='ladder'&&view<5&&hasDraw(r)?'<p class="padRest">به دلیل تساوی، هر سه زمین راند بعد بر اساس مجموع پوینت هر بازیکن در ساید خودش چیده می‌شوند.</p>':'')+
  awards(s)+standings(s)+cards+(past?button('نمایش راند جاری','view '+(s.rounds.length-1),'primary'):complete(s)?'<p class="padBanner">مسابقات پایان یافت · نتایج نهایی بالای صفحه</p>':button('ساخت راند '+fa(view+2),'next','primary',!ready))+
- rules(mode)+button('مسابقات جدید','restart','padLink danger'))
+ rules(mode)+button('ریست بازی','resetTournament','padLink danger')+button('مسابقات جدید','restart','padLink'))
 }
 function refresh(){store();drawRound()}
 function openResult(i){
@@ -602,6 +608,15 @@ root.onclick=e=>{
  const s=state(),r=round()
  if(cmd==='png'){downloadTable(s);return}
  if(cmd==='view'){view=i;drawRound();scrollTo(0,0);return}
+ if(cmd==='resetTournament'){
+ if(!confirm('مسابقهٔ فعلی در سابقه ذخیره شود و از راند اول شروع کنید؟ عنوان، بازیکنان و قرعهٔ اول حفظ می‌شوند. امتیازها صفر و زمان هر زمین به ۱۴ دقیقه برمی‌گردد.'))return
+ expire(s.rounds.at(-1))
+ if(!archiveGame(s))return
+ const next=resetTournament(s)
+ try{localStorage.setItem(key,JSON.stringify({...db,[mode]:next}))}
+ catch{window.alert('ریست ذخیره نشد. مسابقهٔ فعلی همچنان برقرار است.');return}
+ db[mode]=next;view=0;drawRound();scrollTo(0,0);return
+ }
  if(cmd==='restart'){
  if(!confirm('مسابقه در سابقه ذخیره و اسامی برای مسابقهٔ جدید حفظ شوند؟')||!archiveGame(s))return
  draft[mode]=s.names.slice();delete db[mode];store();setupPad();return
