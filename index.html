@@ -6,16 +6,78 @@
 @media print{header button,.tools,h3 button,.edit{display:none}section,h3{break-inside:avoid}h3{break-after:avoid}body{background:white}}
 .score{width:100%;margin-bottom:12px;background:#eff7fb;border:0;color:#115379}.score.done{background:#d5f8e6;color:#146148}#result label{display:flex;align-items:center;justify-content:space-between;margin:16px 0;gap:12px;overflow-wrap:anywhere}#result input{width:82px;flex-shrink:0;text-align:center;font-size:20px}.actions{display:flex;gap:8px;margin-top:12px;justify-content:space-between}table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;margin-bottom:12px}th,td{padding:9px 3px;border-bottom:1px solid #e3eaf1}td:first-child{max-width:95px;overflow-wrap:anywhere}tbody tr:first-child{background:#fff5da}.edit{font-size:14px}#rank summary{font-weight:bold;font-size:16px}#rank{margin-bottom:10px}#result{max-height:90dvh}#warn{color:#af3718}
 .mode{display:flex;gap:5px;padding:4px;background:#eef3f8;border-radius:16px;margin:10px 0 15px;direction:ltr}.mode button{flex:1;background:transparent;border:0;line-height:1.35}.mode button[aria-pressed=true]{background:#102944;color:white}.mode small{color:inherit;font-weight:400}.modeTitle{display:block;padding-top:14px;font-weight:bold}
-#roster{border-top:1px solid #e8edf3;scroll-margin-top:12px}#fields{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#fields label{font-size:14px;color:#425870}#fields input{display:block;color:#102944;margin-top:3px;font-size:16px;padding:10px}#fields input:focus{outline:2px solid teal}.rename{width:100%;margin:6px auto 0;color:#086878}@media print{.rename{display:none}}#standings{overflow-x:auto}#standings th{line-height:1.5}#standings td:first-child{min-width:55px}#standings td:last-child{font-weight:bold;color:#086878}.pending{background:#fff1cf;color:#744209}#legacyMsg:empty{display:none}.topTools{display:flex;gap:7px;align-items:center}header .manageBtn{width:auto;padding:0 12px;border-radius:22px;display:flex;gap:6px;align-items:center;font-size:14px;direction:rtl}.manageBtn svg{width:18px}.option{display:block;width:100%;margin-top:12px;padding:13px;text-align:right}.option small{display:block;margin-top:3px}.danger{color:#ae261e;border-color:#efc9c4;background:#fff7f6}#manage .actions button{flex:1}#manage .confirmDelete{background:#a92622;color:white}#manage [hidden]{display:none}#manage{max-height:90dvh;overflow:auto}#manage h2{font-size:19px}#manageError{color:#a92622}@media(max-width:360px){.brand{font-size:20px;gap:4px}.brand svg{width:31px}header .manageBtn{padding:0 9px}}@media print{.topTools{display:none}}.rankName{display:inline-flex;align-items:center;gap:4px;max-width:100%}.rankName bdi{min-width:0;overflow-wrap:anywhere}.crown{font-size:1.1rem;line-height:1;flex:none}#standings tbody tr:first-child .rankName{font-weight:800}</style>
-<main><header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg>Beach Game</div><div class="topTools"><button aria-label="راهنما" onclick="help.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v.6M12 17v.1"/></svg></button><button class="manageBtn" onclick="openManage()" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>مدیریت بازی</button></div></header>
+#roster{border-top:1px solid #e8edf3;scroll-margin-top:12px}#fields{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#fields label{font-size:14px;color:#425870}#fields input{display:block;color:#102944;margin-top:3px;font-size:16px;padding:10px}#fields input:focus{outline:2px solid teal}.rename{width:100%;margin:6px auto 0;color:#086878}@media print{.rename{display:none}}#standings{overflow-x:auto}#standings th{line-height:1.5}#standings td:first-child{min-width:55px}#standings td:last-child{font-weight:bold;color:#086878}.pending{background:#fff1cf;color:#744209}#legacyMsg:empty{display:none}.topTools{display:flex;gap:7px;align-items:center}header .manageBtn{width:auto;padding:0 12px;border-radius:22px;display:flex;gap:6px;align-items:center;font-size:14px;direction:rtl}.manageBtn svg{width:18px}.option{display:block;width:100%;margin-top:12px;padding:13px;text-align:right}.option small{display:block;margin-top:3px}.danger{color:#ae261e;border-color:#efc9c4;background:#fff7f6}#manage .actions button{flex:1}#manage .confirmDelete{background:#a92622;color:white}#manage [hidden]{display:none}#manage{max-height:90dvh;overflow:auto}#manage h2{font-size:19px}#manageError{color:#a92622}@media(max-width:360px){.brand{font-size:20px;gap:4px}.brand svg{width:31px}header .manageBtn{padding:0 9px}}@media print{.topTools{display:none}}.rankName{display:inline-flex;align-items:center;gap:4px;max-width:100%}.rankName bdi{min-width:0;overflow-wrap:anywhere}.crown{font-size:1.1rem;line-height:1;flex:none}#standings tbody tr:first-child .rankName{font-weight:800}[hidden]{display:none!important}
+#intro{position:fixed;inset:0;z-index:20;width:100%;height:100%;border:0;border-radius:0;background:#102944;color:white;display:grid;place-content:center;justify-items:center;gap:14px;direction:ltr;animation:fadeOut .24s 1.15s forwards}
+#intro svg{width:124px;height:124px;animation:rise .65s ease-out both}
+#intro strong{font:italic 900 39px Arial;letter-spacing:-2px;animation:rise .5s .13s both}
+#intro path:nth-of-type(1){animation:sun .7s ease-out both}
+#intro path:last-child{animation:wave .9s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}}
+@keyframes sun{from{transform:translateY(7px);opacity:0}}
+@keyframes wave{from{stroke-dasharray:0 100}to{stroke-dasharray:100 100}}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro,#intro *{animation:none!important}}
+#sports{text-align:center;padding-top:clamp(34px,13svh,132px)}
+#sports h1{font-size:clamp(21px,5vw,25px);margin:0 0 23px}
+.sportsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;direction:ltr}
+.sportCard{display:grid;justify-items:center;gap:14px;align-content:start;padding:7px 7px 19px;border-radius:24px;box-shadow:0 8px 26px #1029440a;transition:transform .15s}
+.sportCard:hover{border-color:#168f99;transform:translateY(-2px)}
+.sportCard svg{width:100%;height:auto;border-radius:18px}
+.sportCard b{font:italic 900 clamp(16px,4vw,22px) Arial;letter-spacing:-.6px}
+.sportCard small{color:#14726f;direction:rtl;font-size:13px;font-weight:bold}
+#sportNav{margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
+#sportNav b{font:italic 800 17px Arial}#sportNav button{font-size:14px}
+#setup.padel .hero{background:#dcdafe;position:relative}
+.hero .padelPic{position:absolute;left:0;top:0;width:49%;height:100%}
+@media print{#intro,#sportNav{display:none!important}}
+</style>
+<button id="intro" aria-label="Beach Game، ورود به انتخاب ورزش" onclick="endIntro()"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg><strong>Beach Game</strong></button>
+<main><header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg>Beach Game</div><div class="topTools" id="toolsBar" hidden><button aria-label="راهنما" onclick="help.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v.6M12 17v.1"/></svg></button><button class="manageBtn" onclick="openManage()" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>مدیریت بازی</button></div></header>
 <dialog id="manage" aria-labelledby="manageTitle"><h2 id="manageTitle">مدیریت بازی</h2>
 <div id="choices">
 <button class="option" id="resetBtn" onclick="askAction('results')">پاک کردن نتایج<small>نام‌ها، زمین‌ها و جدول مسابقات حفظ می‌شوند.</small></button>
 <button class="option" id="newBtn" onclick="askAction('new')">مسابقات جدید<small>با همین بازیکنان به تنظیمات مسابقه برگردید.</small></button>
 <button class="option danger" onclick="askAction('all')">پاک کردن همه اطلاعات<small>حذف نام‌ها، نتایج و جدول و بازگشت به تنظیمات اولیه</small></button>
 <div class="actions"><button onclick="manage.close()">بستن</button></div></div>
-<div id="confirmPanel" hidden><p id="actionText"></p><small>این کار در همین مرورگر انجام می‌شود و قابل بازگشت نیست.</small><p id="manageError" role="alert"></p><div class="actions"><button id="cancelAction" onclick="manage.close()">انصراف</button><button id="applyAction" class="confirmDelete" onclick="runAction()"></button></div></div></dialog>
-<div id="setup"><div class="hero"><b>Q&amp;K</b><span>BEACH TENNIS</span></div>
+<div id="confirmPanel" hidden><p id="actionText"></p><small>این کار فقط برای ورزش انتخاب‌شده در همین مرورگر انجام می‌شود و قابل بازگشت نیست.</small><p id="manageError" role="alert"></p><div class="actions"><button id="cancelAction" onclick="manage.close()">انصراف</button><button id="applyAction" class="confirmDelete" onclick="runAction()"></button></div></div></dialog>
+<div id="sports">
+<h1>ورزش را انتخاب کنید</h1>
+<div class="sportsGrid">
+<button class="sportCard" onclick="chooseSport('beach')">
+<svg viewBox="0 0 180 164" aria-hidden="true">
+<rect width="180" height="164" fill="#87e7ed"/>
+<circle cx="74" cy="79" r="52" fill="#ffdf73"/>
+<path d="M0 94h180v70H0Z" fill="#12afc7"/>
+<path d="M0 111q40 10 92 0t88 1v52H0" fill="#007998"/>
+<path d="M0 120q44-9 90 2t90-2v44H0" fill="#fff"/>
+<path d="M0 125q44-9 90 2t90-2v44H0" fill="#ffce88"/>
+<path d="M13 103h32m90-2h25m-36 6h13" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(89 63)rotate(33)">
+<rect x="-7" y="46" width="14" height="59" rx="4" fill="#112d48"/>
+<path d="M-7 66l14 5m-14 3 14 5m-14 3 14 5m-14 3 14 5" stroke="#50718a" stroke-width="2"/>
+<path d="M-7 57Q-10 48-23 36C-64 0-36-46 0-46S64 0 23 36Q10 48 7 57Z" fill="#ff6239" stroke="#102944" stroke-width="5"/>
+<g fill="#132f4d"><circle cx="-30" cy="-12" r="2.7"/><circle cx="-30" cy="-2" r="2.7"/><circle cx="-30" cy="8" r="2.7"/><circle cx="-30" cy="18" r="2.7"/><circle cx="-20" cy="-22" r="2.7"/><circle cx="-20" cy="-12" r="2.7"/><circle cx="-20" cy="-2" r="2.7"/><circle cx="-20" cy="8" r="2.7"/><circle cx="-10" cy="-32" r="2.7"/><circle cx="-10" cy="-22" r="2.7"/><circle cx="-10" cy="-12" r="2.7"/><circle cx="-10" cy="-2" r="2.7"/><circle cx="-10" cy="28" r="2.7"/><circle cx="0" cy="-32" r="2.7"/><circle cx="0" cy="-22" r="2.7"/><circle cx="0" cy="-12" r="2.7"/><circle cx="0" cy="18" r="2.7"/><circle cx="0" cy="28" r="2.7"/><circle cx="10" cy="-32" r="2.7"/><circle cx="10" cy="-22" r="2.7"/><circle cx="10" cy="8" r="2.7"/><circle cx="10" cy="18" r="2.7"/><circle cx="10" cy="28" r="2.7"/><circle cx="20" cy="-2" r="2.7"/><circle cx="20" cy="8" r="2.7"/><circle cx="20" cy="18" r="2.7"/><circle cx="20" cy="28" r="2.7"/><circle cx="30" cy="-12" r="2.7"/><circle cx="30" cy="-2" r="2.7"/><circle cx="30" cy="8" r="2.7"/><circle cx="30" cy="18" r="2.7"/></g>
+<path d="M-23 23L23-23" stroke="#fff4dd" stroke-width="6"/></g>
+<circle cx="131" cy="123" r="17" fill="#e1ff49"/><path d="M114 123q8-10 17 0t17 0a17 17 0 0 1-34 0" fill="#ff743e"/><path d="M114 123q8-10 17 0t17 0" fill="none" stroke="#fff" stroke-width="2"/>
+</svg><b>Beach Tennis</b><small id="beachContinue" hidden>ادامهٔ مسابقات</small></button>
+<button class="sportCard" onclick="chooseSport('paddle')">
+<svg viewBox="0 0 180 164" aria-hidden="true" id="padelArt">
+<rect width="180" height="164" fill="#dcdafe"/>
+<path d="M0 82h180v82H0z" fill="#8178e7"/>
+<path d="M0 127h180v37H0z" fill="#6860d2"/>
+<path d="M0 82h180M0 127h180M34 82L0 164M146 82l34 82M90 127v37" stroke="white" stroke-width="2" fill="none"/>
+<g transform="translate(83 64)rotate(-32)">
+<rect x="-7" y="48" width="14" height="55" rx="4" fill="#132b50"/>
+<path d="M-7 69l14 5m-14 3 14 5m-14 3 14 5m-14 3 14 5" stroke="#7cf5db" stroke-width="2"/>
+<path d="M-7 58L-34 20C-55-15-30-45 0-45S55-15 34 20L7 58ZM-12 30L0 48L12 30Z" fill-rule="evenodd" fill="#153555" stroke="#0a2141" stroke-width="4"/>
+<path d="M-31 16C-49-12-28-41 0-41S49-12 31 16L24 25H-24Z" fill="#52e3ca"/>
+<g fill="#143357"><circle cx="-30" cy="-15" r="2.65"/><circle cx="-30" cy="-5" r="2.65"/><circle cx="-30" cy="5" r="2.65"/><circle cx="-20" cy="-25" r="2.65"/><circle cx="-20" cy="-15" r="2.65"/><circle cx="-20" cy="-5" r="2.65"/><circle cx="-20" cy="5" r="2.65"/><circle cx="-20" cy="15" r="2.65"/><circle cx="-10" cy="-35" r="2.65"/><circle cx="-10" cy="-25" r="2.65"/><circle cx="-10" cy="-15" r="2.65"/><circle cx="-10" cy="-5" r="2.65"/><circle cx="-10" cy="5" r="2.65"/><circle cx="-10" cy="15" r="2.65"/><circle cx="0" cy="-35" r="2.65"/><circle cx="0" cy="-25" r="2.65"/><circle cx="0" cy="-15" r="2.65"/><circle cx="0" cy="-5" r="2.65"/><circle cx="0" cy="5" r="2.65"/><circle cx="0" cy="15" r="2.65"/><circle cx="10" cy="-35" r="2.65"/><circle cx="10" cy="-25" r="2.65"/><circle cx="10" cy="-15" r="2.65"/><circle cx="10" cy="-5" r="2.65"/><circle cx="10" cy="5" r="2.65"/><circle cx="10" cy="15" r="2.65"/><circle cx="20" cy="-25" r="2.65"/><circle cx="20" cy="-15" r="2.65"/><circle cx="20" cy="-5" r="2.65"/><circle cx="20" cy="5" r="2.65"/><circle cx="20" cy="15" r="2.65"/><circle cx="30" cy="-15" r="2.65"/><circle cx="30" cy="-5" r="2.65"/><circle cx="30" cy="5" r="2.65"/></g>
+<path d="M-25 16L0 0L25 16" stroke="#153555" stroke-width="6" fill="none"/></g>
+<g transform="translate(54 120)rotate(24)"><circle r="18" fill="#dfff43"/><path d="M-11-14q15 14 0 28M11-14q-15 14 0 28" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+</svg><b>Paddle</b><small id="paddleContinue" hidden>ادامهٔ مسابقات</small></button>
+</div></div>
+<div id="sportNav" hidden><button onclick="goSports()">تغییر ورزش</button><b id="sportTitle" dir="ltr"></b></div>
+<div id="setup" hidden><div class="hero"><b>Q&amp;K</b><span id="sportCaption">BEACH TENNIS</span></div>
 <h2>تنظیمات مسابقه</h2><section><span class="modeTitle">نوع مسابقه</span><div class="mode" role="group" aria-label="نوع مسابقه"><button id="doubleBtn" onclick="switchGame(false)">Double<small>دو به دو</small></button><button id="singleBtn" onclick="switchGame(true)">Single<small>یک به یک</small></button></div>
 <div class="row"><div class="label"><div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 2v20M2 8h20M2 16h20M6 8v8m12-8v8M6 12h12"/></svg></div><div>تعداد زمین‌ها<small>زمین‌های در دسترس</small></div></div><div class="step"><button aria-label="کاهش زمین" onclick="change(-1,0)">−</button><output id="courts"></output><button aria-label="افزایش زمین" onclick="change(1,0)">+</button></div></div>
 <div class="row"><div class="label"><div class="icon orange"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg></div><div>تعداد بازیکنان<small><span id="formatText">بازی دو به دو</span></small></div></div><div class="step"><button aria-label="کاهش بازیکن" onclick="change(0,-1)">−</button><output id="players"></output><button aria-label="افزایش بازیکن" onclick="change(0,1)">+</button></div></div>
@@ -32,9 +94,46 @@
 <script src="schedule.js"></script><script>
 const doublesList=Array.from({length:32},(_,i)=>4*(1+(i>>1))+i%2),fa=x=>x.toLocaleString('fa-IR'),def=i=>'بازیکن '+fa(i+1),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let single=false,nums,capacity,c=2,n=8,names=[],saved=null
-try{saved=JSON.parse(localStorage.beachQK||'null')}catch{}
+const sportKeys={beach:'beachQK',paddle:'paddleQK'}
+let storageKey,activeSport
+const cache={}
+function endIntro(){intro.hidden=true}
+setTimeout(endIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?400:1400)
+function goSports(){
+ if(activeSport)cache[activeSport]={saved,n,c,single,names:names.slice(),editing:!setup.hidden}
+ for(const [key,badge] of [['beach',beachContinue],['paddle',paddleContinue]]){
+ let data=cache[key]?.saved
+ if(!cache[key])try{data=JSON.parse(localStorage.getItem(sportKeys[key]))}catch{}
+ badge.hidden=!data?.rounds
+ }
+ activeSport=null
+ setup.hidden=board.hidden=toolsBar.hidden=sportNav.hidden=true
+ sports.hidden=false;scrollTo(0,0)
+}
+function chooseSport(key){
+ activeSport=key;storageKey=sportKeys[key]
+ const paddle=key==='paddle'
+ sportTitle.textContent=paddle?'Paddle':'Beach Tennis'
+ sportCaption.textContent=sportTitle.textContent.toUpperCase()
+ setup.classList.toggle('padel',paddle)
+ document.querySelector('.padelPic')?.remove()
+ if(paddle){
+ const art=padelArt.cloneNode(true);art.removeAttribute('id');art.setAttribute('class','padelPic')
+ document.querySelector('.hero').append(art)
+ }
+ sports.hidden=true;toolsBar.hidden=sportNav.hidden=setup.hidden=false
+ board.hidden=true;board.replaceChildren();fields.replaceChildren()
+ saved=null;names=[];n=8;c=2;single=false
+ if(cache[key])({saved,n,c,single,names}=cache[key])
+ else{
+try{saved=JSON.parse(localStorage.getItem(storageKey)||'null')}catch{}
 if(saved?.draft){single=saved.single;c=saved.c;n=saved.n;names=saved.names.slice();saved=null}
 if(saved){single=!!saved.single;saved.scores??={};saved.pending??=Object.keys(saved.scores);c=saved.c;n=saved.n;names=saved.names.slice()}
+
+ }
+ switchGame(single);if(saved&&!cache[key]?.editing)show()
+ scrollTo(0,0)
+}
 function summaryHTML(){return '<article>'+[[Math.ceil(Math.floor(n/capacity)/c)*(n%2?n:n-1),'نوبت'],[n*(n-1)/capacity,'مسابقه'],[n-1,'بازی هر نفر']].map(([x,s])=>'<div><b>'+fa(x)+'</b>'+s+'</div>').join('')+'</article>'}
 function switchGame(isSingle){
  single=isSingle;capacity=single?2:4
@@ -59,7 +158,7 @@ function change(dc,dn){
  }
  document.getElementById('alert').textContent=c>Math.floor(n/capacity)?'با این تعداد بازیکن، حداکثر '+fa(Math.floor(n/capacity))+' زمین هم‌زمان استفاده می‌شود.':''
 }
-function persist(){try{localStorage.beachQK=JSON.stringify(saved)}catch{}}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
 function make(){
  const list=Array.from(fields.querySelectorAll('input'),(el,i)=>el.value.trim()||def(i))
  if(new Set(list).size<n){document.getElementById('alert').textContent='برای تشخیص بازیکنان، نام‌های متفاوت وارد کنید.';const el=fields.querySelectorAll('input')[list.findIndex((v,i)=>list.indexOf(v)!==i)];el.setCustomValidity('نام تکراری است. نام دیگری وارد کنید.');el.reportValidity();el.oninput=()=>{el.setCustomValidity('');names[+el.name.slice(6)]=el.value};return}
@@ -122,7 +221,7 @@ function ranking(){
 const resetOptions={
  results:['پاک کردن نتایج','تمام نتایج، برد و باخت‌ها و تفاضل ست‌ها صفر می‌شوند. نام‌ها و ترتیب بازی‌ها تغییر نمی‌کنند.','پاک کردن نتایج'],
  new:['مسابقات جدید','جدول و نتایج قبلی حذف می‌شوند. اسامی بازیکنان و تنظیمات برای ساخت جدول جدید حفظ می‌شوند.','شروع مجدد'],
- all:['پاک کردن همه اطلاعات','نام بازیکنان، جدول و همهٔ نتایج این سایت حذف می‌شوند. بازی به حالت دو به دو با ۸ بازیکن و ۲ زمین برمی‌گردد.','حذف همه']
+ all:['پاک کردن همه اطلاعات','نام بازیکنان، جدول و همهٔ نتایج ورزش انتخاب‌شده حذف می‌شوند. بازی به حالت دو به دو با ۸ بازیکن و ۲ زمین برمی‌گردد.','حذف همه']
 }
 let currentAction
 function openManage(){
@@ -145,8 +244,8 @@ function runAction(){
  if(action==='results')next={...saved,scores:{},done:[],pending:[]}
  if(action==='new')next={draft:true,c,n,single,names:setup.hidden?saved.names.slice():Array.from(fields.querySelectorAll('input'),el=>el.value.trim())}
  try{
- if(next)localStorage.setItem('beachQK',JSON.stringify(next))
- else localStorage.removeItem('beachQK')
+ if(next)localStorage.setItem(storageKey,JSON.stringify(next))
+ else localStorage.removeItem(storageKey)
  }catch{manageError.textContent='مرورگر اجازهٔ تغییر حافظه را نداد. تنظیمات ذخیره‌سازی سایت را بررسی کنید.';return}
  manage.close()
  if(action==='results'){
@@ -175,5 +274,5 @@ function draw(filter){
  return '<h3 class="numbers">نوبت '+fa(i+1)+'<small>'+(done?'✓ انجام شد':fa(round.filter((_,j)=>saved.scores[i+'-'+j]).length)+' از '+fa(round.length)+' نتیجه')+'</small></h3><section>'+round.map((match,j)=>'<div class="court"><span class="tag">زمین '+fa(j+1)+'</span></div><div class="match">'+match.map(t=>'<div class="team">'+t.map(x=>filter===x?'<mark>'+name(x)+'</mark>':name(x)).join('<br>')+'</div>').join('<span class="versus">VS</span>')+'</div>'+scoring(i,j)).join('')+'</section>'+(idle.length?'<div class="rest">استراحت‌ این نوبت‌ • '+idle.map(name).join('، ')+'</div>':'')
  }).join('')
 }
-switchGame(single);if(saved)show()
+goSports()
 </script></html>
