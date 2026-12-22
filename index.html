@@ -64,7 +64,7 @@
 #padRanks td:nth-child(2){max-width:128px}
 #padRanks summary{font-size:16px}
 .prizes{background:#fff1cc;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}.padTeam,.padCourt{overflow-wrap:anywhere}.padTabs button{font-size:15px}#padApp #padRanks tbody tr:first-child{background:#fff7dd}
-#padExport{width:min(96vw,590px);max-height:92dvh;padding:14px;overflow:auto}#padExport img{display:block;width:100%;height:auto;border-radius:10px}#padExport a{display:block;background:#102944;color:white;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:bold}#padExport small{margin:10px 0}#padExport .numbers{position:sticky;top:-14px;background:white;padding:8px 0}.exportPad{margin:12px 0}@media print{.exportPad,#padExport{display:none!important}}#gameLog{max-height:85dvh;overflow:auto}#gameLog details{padding:12px 0;border-bottom:1px solid #dae4ed}#gameLog summary{cursor:pointer;font-weight:bold}#logBody,h2{overflow-wrap:anywhere}.gameTitle{display:block;font-weight:bold;margin:16px 0}.gameTitle input,#padDialog select{display:block;width:100%;margin:8px 0 16px}.watch{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.watch strong{font:700 26px monospace;color:#163957}.watch button{background:#dff5f1;color:#15475b}@media print{button[onclick="showLog()"]{display:none}}.gameTitle input.matchName{width:100%;text-align:start;font-size:16px} .courtTitle{display:block;overflow-wrap:anywhere;text-align:center;padding:5px}</style>
+#padExport{width:min(96vw,590px);max-height:92dvh;padding:14px;overflow:auto}#padExport img{display:block;width:100%;height:auto;border-radius:10px}#padExport a{display:block;background:#102944;color:white;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:bold}#padExport small{margin:10px 0}#padExport .numbers{position:sticky;top:-14px;background:white;padding:8px 0}.exportPad{margin:12px 0}@media print{.exportPad,#padExport{display:none!important}}#gameLog{max-height:85dvh;overflow:auto}#gameLog details{padding:12px 0;border-bottom:1px solid #dae4ed}#gameLog summary{cursor:pointer;font-weight:bold}#logBody,h2{overflow-wrap:anywhere}.gameTitle{display:block;font-weight:bold;margin:16px 0}.gameTitle input,#padDialog select{display:block;width:100%;margin:8px 0 16px}.watch{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.watch strong{font:700 26px monospace;color:#163957}.watch button{background:#dff5f1;color:#15475b}@media print{button[onclick="showLog()"]{display:none}}.gameTitle input.matchName{width:100%;text-align:start;font-size:16px} .courtTitle{display:block;overflow-wrap:anywhere;text-align:center;padding:5px}#matchApp .padTeam{align-items:center;gap:5px;font-weight:bold;min-height:112px}#matchApp .padTeam bdi{max-width:100%}#matchApp .padTeam.won{color:#046348}#matchApp .padChoice strong{text-align:right;font:italic bold 23px Arial}#matchApp .padChoice:first-of-type{border-right:4px solid #ff864c}#matchApp .padChoice:nth-of-type(2){border-right:4px solid #05a199}#matchApp .padBanner{margin:12px 0}#matchApp .numbers{gap:6px}#matchApp .padGrid label{min-width:0}#matchApp h2,#matchApp td,#matchApp em{overflow-wrap:anywhere}#matchApp .padRules{margin:14px 0}#matchApp .edit{width:100%}#matchApp .padGrid input{margin-top:4px}#matchApp button:disabled{opacity:.5}</style>
 <button id="intro" aria-label="Beach Game، ورود به انتخاب ورزش" onclick="endIntro()"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg><strong>Beach Game</strong></button>
 <main><header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg>Beach Game</div><div class="topTools" id="toolsBar" hidden><button aria-label="راهنما" onclick="help.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v.6M12 17v.1"/></svg></button><button class="manageBtn" onclick="padApp.hidden?openManage():Pad.manageGame()" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>مدیریت بازی</button></div></header><div style="text-align:left"><button onclick="showLog()">سابقهٔ مسابقات</button></div>
 <dialog id="gameLog" aria-label="سابقهٔ مسابقات"><div class="numbers"><h2>سابقهٔ مسابقات</h2><button onclick="gameLog.close()">بستن</button></div><div id="logBody"></div></dialog>
@@ -75,10 +75,10 @@
 <button class="option danger" onclick="askAction('all')">پاک کردن همه اطلاعات<small>حذف نام‌ها، نتایج و جدول و بازگشت به تنظیمات اولیه</small></button>
 <div class="actions"><button onclick="manage.close()">بستن</button></div></div>
 <div id="confirmPanel" hidden><p id="actionText"></p><small>این کار فقط برای ورزش انتخاب‌شده در همین مرورگر انجام می‌شود و قابل بازگشت نیست.</small><p id="manageError" role="alert"></p><div class="actions"><button id="cancelAction" onclick="manage.close()">انصراف</button><button id="applyAction" class="confirmDelete" onclick="runAction()"></button></div></div></dialog>
-<div id="padApp" hidden></div><dialog id="padExport" aria-label="تصویر جدول نهایی"><div class="numbers"><a download>ذخیرهٔ تصویر PNG</a><button type="button" onclick="this.closest('dialog').close()">بستن</button></div><small>اگر دانلود شروع نشد، روی تصویر نگه دارید و ذخیرهٔ تصویر را انتخاب کنید.</small><img alt="جدول نهایی پدل"></dialog><dialog id="padDialog"></dialog><div id="sports">
+<div id="matchApp" hidden></div><div id="padApp" hidden></div><dialog id="padExport" aria-label="تصویر جدول نهایی"><div class="numbers"><a download>ذخیرهٔ تصویر PNG</a><button type="button" onclick="this.closest('dialog').close()">بستن</button></div><small>اگر دانلود شروع نشد، روی تصویر نگه دارید و ذخیرهٔ تصویر را انتخاب کنید.</small><img alt="جدول نهایی پدل"></dialog><dialog id="padDialog"></dialog><div id="sports">
 <h1>ورزش را انتخاب کنید</h1>
 <div class="sportsGrid">
-<button class="sportCard" onclick="chooseSport('beach')">
+<button class="sportCard" onclick="MM.menu()">
 <svg viewBox="0 0 180 164" aria-hidden="true">
 <rect width="180" height="164" fill="#87e7ed"/>
 <circle cx="74" cy="79" r="52" fill="#ffdf73"/>
@@ -111,7 +111,7 @@
 <g transform="translate(54 120)rotate(24)"><circle r="18" fill="#dfff43"/><path d="M-11-14q15 14 0 28M11-14q-15 14 0 28" fill="none" stroke="#fff" stroke-width="2.5"/></g>
 </svg><b>Padel</b><small id="paddleContinue" hidden>ادامهٔ مسابقات</small></button>
 </div></div>
-<div id="sportNav" hidden><button onclick="goSports()">تغییر ورزش</button><b id="sportTitle" dir="ltr"></b></div>
+<div id="sportNav" hidden><button onclick="MM.menu()">مدل‌های ساحلی</button><b id="sportTitle" dir="ltr"></b></div>
 <div id="setup" hidden><div class="hero"><b>Q&amp;K</b><span id="sportCaption">BEACH TENNIS</span></div>
 <h2>تنظیمات مسابقه</h2><label class="gameTitle">عنوان مسابقه<input required maxlength="70" dir="auto" placeholder="مثلاً جام ساحلی کیش" id="qName"></label><section><span class="modeTitle">نوع مسابقه</span><div class="mode" role="group" aria-label="نوع مسابقه"><button id="doubleBtn" onclick="switchGame(false)">Double<small>دو به دو</small></button><button id="singleBtn" onclick="switchGame(true)">Single<small>یک به یک</small></button></div>
 <div class="row"><div class="label"><div class="icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 2v20M2 8h20M2 16h20M6 8v8m12-8v8M6 12h12"/></svg></div><div>تعداد زمین‌ها<small>زمین‌های در دسترس</small></div></div><div class="step"><button aria-label="کاهش زمین" onclick="change(-1,0)">−</button><output id="courts"></output><button aria-label="افزایش زمین" onclick="change(1,0)">+</button></div></div>
@@ -135,12 +135,14 @@ const cache={}
 function endIntro(){intro.hidden=true}
 setTimeout(endIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?400:1400)
 function goSports(){
+ matchApp.hidden=true
  document.getElementById("padApp").hidden=true
  if(activeSport)cache[activeSport]={saved,n,c,single,names:names.slice(),editing:!setup.hidden}
  for(const [key,badge] of [['beach',beachContinue],['paddle',paddleContinue]]){
  let data=cache[key]?.saved
  if(!cache[key])try{data=JSON.parse(localStorage.getItem(sportKeys[key]))}catch{}
- badge.hidden=key==='paddle'?!Pad.exists():!data?.rounds
+ if(key==='beach')badge.dataset.q=data?.rounds?'yes':'no'
+ badge.hidden=key==='paddle'?!Pad.exists():!data?.rounds&&!MM.exists()
  }
  activeSport=null
  setup.hidden=board.hidden=toolsBar.hidden=sportNav.hidden=true
@@ -335,20 +337,20 @@ function showLog(){
  const list=[]
  try{
  for(const key of Object.keys(localStorage)){
- if(![...Object.values(sportKeys),'paddleRally1'].includes(key)&&!key.startsWith(archivePrefix))continue
+ if(![...Object.values(sportKeys),'paddleRally1','beachMatch1'].includes(key)&&!key.startsWith(archivePrefix))continue
  const item=JSON.parse(localStorage.getItem(key))
  if(key==='paddleRally1')list.push(...Object.values(item))
  else if(item?.rounds)list.push({...item,legacy:key==='paddleQK',key})
  }
  }catch{panel.textContent='خواندن سابقه از مرورگر ممکن نشد.';return}
- const kind=s=>s.m?'Padel · '+fa(s.m==='rank'?7:6)+' راند':'Beach Tennis · Q&K · '+(s.single?'Single':'Double')
+ const kind=s=>s.mm?'Beach Tennis · Matchmaking':s.m?'Padel · '+fa(s.m==='rank'?7:6)+' راند':'Beach Tennis · Q&K · '+(s.single?'Single':'Double')
  const title=s=>'<bdi>'+esc(s.title||'مسابقهٔ بدون عنوان')+'</bdi>'
  list.sort((a,b)=>(b.ended||b.created||0)-(a.ended||a.created||0))
  panel.innerHTML='<small>اطلاعات فقط در همین مرورگر و روی همین سایت ذخیره می‌شود.</small>'+(!list.length?'<p>هنوز مسابقه‌ای ثبت نشده است.</p>':'')+list.map((s,i)=>{
  const done=s.m?s.rounds.flatMap(r=>r.courts).filter(g=>g.done).length:Object.keys(s.scores||{}).length
  const total=s.m?(s.m==='rank'?21:18):s.rounds.flat().length
  const date=s.created||s.ended
- return '<button class="option" data-log="'+i+'">'+title(s)+'<small><bdi>'+kind(s)+'</bdi> · '+(date?new Date(date).toLocaleDateString('fa-IR'):'بدون تاریخ')+'</small><small>'+(s.ended||s.legacy?'بایگانی':done===total?'پایان‌یافته':'جاری')+' · '+fa(done)+' از '+fa(total)+' نتیجه</small></button>'
+ return '<button class="option" data-log="'+i+'">'+title(s)+'<small><bdi>'+kind(s)+'</bdi> · '+(date?new Date(date).toLocaleDateString('fa-IR'):'بدون تاریخ')+'</small><small>'+(s.ended||s.legacy?'بایگانی':!s.mm&&done===total?'پایان‌یافته':'جاری')+' · '+fa(done)+' از '+fa(total)+' نتیجه</small></button>'
  }).join('')
  panel.querySelectorAll('[data-log]').forEach(btn=>btn.onclick=()=>{
  const s=list[+btn.dataset.log],who=id=>'<bdi>'+esc(s.names[id])+'</bdi>'
@@ -356,9 +358,9 @@ function showLog(){
  panel.innerHTML='<button onclick="showLog()">بازگشت به فهرست</button><h3>'+title(s)+'</h3><small>'+kind(s)+'</small>'+
  groups.map(group=>'<details><summary>'+group.title+'</summary>'+group.rows.map(row=>'<p>'+fa(row.rank)+' · '+who(row.id)+' — '+fa(row.points)+' پوینت</p>').join('')+'</details>').join('')+
  (s.m?'':'<details><summary>رتبه‌بندی بازیکنان</summary>'+computeStandings({...s,scores:s.scores||{},pending:s.pending||Object.keys(s.scores||{})}).map((row,i)=>'<p>'+fa(i+1)+' · '+esc(row.name)+' — '+fa(row.w)+' برد</p>').join('')+'</details>')+
- s.rounds.map((r,i)=>'<details><summary>راند '+fa(i+1)+'</summary>'+(r.rest?.length?'استراحت · '+r.rest.map(who).join(' و '):'')+(r.courts||r).map((g,j)=>{
+ s.rounds.map((r,i)=>'<details><summary>راند '+fa(i+1)+'</summary>'+((r.rest||s.meta?.[i].idle)?.length?'استراحت · '+(r.rest||s.meta[i].idle).map(who).join(' و '):'')+(r.courts||r).map((g,j)=>{
  const score=s.m?(g.done||g.end||g.left!=null||g.score.some(Boolean)?g.score:null):s.scores?.[i+'-'+j]
- return '<p><b>زمین '+fa(j+1)+'</b>'+courtTitle(g.title||s.titles?.[i+'-'+j])+' · '+(!score?'بدون نتیجه':s.m&&!g.done?'ناتمام':s.pending?.includes(i+'-'+j)?'نیازمند تأیید':'پایان‌یافته')+'</p>'+(g.teams||g).map((t,k)=>'<div class="numbers"><span>'+t.map(who).join(' و ')+'</span><b>'+(score?fa(score[k]):'—')+'</b></div>').join('')
+ return '<p><b>زمین '+fa((s.meta?.[i].courts[j]??j)+1)+'</b>'+courtTitle(g.title||s.titles?.[i+'-'+j])+' · '+(!score?'بدون نتیجه':s.m&&!g.done?'ناتمام':s.pending?.includes(i+'-'+j)?'نیازمند تأیید':'پایان‌یافته')+'</p>'+(g.teams||g).map((t,k)=>'<div class="numbers"><span>'+t.map(who).join(' و ')+'</span><b>'+(score?(s.mm?(score[k]?'برد':'باخت'):fa(score[k])):'—')+'</b></div>').join('')
  }).join('')+'</details>').join('')+
  (s.ended||s.legacy?'<button class="danger" id="removeLog">حذف از سابقه</button>':'')
  dlg.scrollTop=0
@@ -669,6 +671,149 @@ setInterval(()=>{
  if(stage==='round'&&!root.hidden){root.querySelectorAll('[data-clock]').forEach(el=>el.textContent=time(secs(round().courts[+el.dataset.clock])))}
 },500)
 return {menu,exists,rankGroups,manageGame}
+})()
+const MM=(()=>{
+const key='beachMatch1',root=document.getElementById('matchApp')
+let current=null
+try{current=JSON.parse(localStorage.getItem(key))}catch{}
+function save(next){
+ try{
+ if(next)localStorage.setItem(key,JSON.stringify(next))
+ else localStorage.removeItem(key)
+ current=next
+ return true
+ }catch{window.alert('امکان ذخیره در مرورگر وجود ندارد. تغییرات ثبت نشد.');return false}
+}
+function menu(){
+ goSports();sports.hidden=true;root.hidden=false
+ root.innerHTML='<div class="numbers"><button onclick="goSports()">تغییر ورزش</button><b dir="ltr">Beach Tennis</b></div><h2>مدل بازی را انتخاب کنید</h2>'+
+ '<button class="padChoice" data-mm="classic"><span class="padBadge">انفرادی و دو نفره</span><strong dir="ltr">Q&amp;K</strong><small>جدول کامل بازی‌ها با ثبت ست و تفاضل</small>'+(beachContinue.dataset.q==='yes'?'<em>ادامهٔ مسابقات</em>':'')+'</button>'+
+ '<button class="padChoice" data-mm="open"><span class="padBadge">دو نفره · گردش بازیکنان</span><strong dir="ltr">Matchmaking</strong><small>تیم برنده در زمین می‌ماند و بعد از برد دوم استراحت می‌کند.</small>'+(current?'<em>ادامهٔ '+esc(current.title)+' · راند '+fa(current.rounds.length)+'</em>':'')+'</button>'
+}
+const nav='<div class="numbers"><button data-mm="menu">مدل‌های ساحلی</button><b dir="ltr">Matchmaking</b></div>'
+function setupMatch(prev){
+ root.innerHTML=nav+'<h2>تنظیمات مسابقه</h2><form><section class="padCourt"><div class="padGrid"><label>تعداد بازیکنان<input type="number" inputmode="numeric" name="players" min="6" max="128" value="'+(prev?.names.length||12)+'" required></label><label>تعداد زمین‌ها<input type="number" inputmode="numeric" name="courts" min="1" max="32" value="'+(prev?.c||2)+'" required></label></div><small id="mmHint"></small><label class="gameTitle">عنوان مسابقه<input name="caption" dir="auto" maxlength="70" placeholder="مثلاً جام ساحلی کیش" required></label></section>'+
+ '<details class="padRules"><summary>قانون گردش بازیکنان</summary>برنده یک بازی دیگر با همان یار در همان زمین می‌ماند. پس از برد دوم هر دو نفر یک راند استراحت می‌کنند. ابتدا منتظرها با اولویت بازی کمتر و انتظار بیشتر وارد می‌شوند. در صورت کمبود، بازنده‌ها با یار جدید برمی‌گردند. بین افراد با شرایط برابر قرعه می‌کشیم.</details><h3>نام بازیکنان</h3><div class="padGrid" id="mmNames"></div><small>برای نام‌های خالی از شمارهٔ بازیکن استفاده می‌شود.</small><p role="alert" class="padError"></p><button class="primary">قرعه‌کشی و شروع بازی</button></form>'
+ const form=root.querySelector('form'),{players,courts,caption}=form.elements,box=root.querySelector('#mmNames'),hint=root.querySelector('#mmHint'),draft=prev?.names.slice()||[]
+ const update=()=>{
+ const n=players.valueAsNumber,c=courts.valueAsNumber
+ if(!form.players.validity.valid||!courts.validity.valid)return
+ hint.textContent='در هر راند '+fa(c*4)+' نفر بازی می‌کنند. برای جایگزینی همهٔ بازنده‌ها حداقل '+fa(c*6)+' نفر و برای گردش کامل پس از دو برد هم‌زمان '+fa(c*8)+' نفر لازم است.'
+ box.querySelectorAll('input').forEach((el,i)=>draft[i]=el.value)
+ box.innerHTML=Array.from({length:n},(_,i)=>'<input dir="auto" maxlength="32" aria-label="'+def(i)+'" placeholder="'+def(i)+'">').join('')
+ box.querySelectorAll('input').forEach((el,i)=>el.value=draft[i]||'')
+ }
+ players.oninput=courts.oninput=update;update()
+ form.onsubmit=e=>{
+ e.preventDefault()
+ const title=getTitle(caption),c=courts.valueAsNumber,n=players.valueAsNumber
+ if(!title)return
+ const fail=t=>{root.querySelector('[role=alert]').textContent=t;root.querySelector('[role=alert]').scrollIntoView({block:'center'})}
+ if(n<4*c)return fail('برای این تعداد زمین حداقل '+fa(4*c)+' بازیکن لازم است.')
+ const names=Array.from(box.querySelectorAll('input'),(el,i)=>el.value.trim()||def(i))
+ if(new Set(names).size!==n)return fail('نام بازیکنان باید متفاوت باشد.')
+ const s={mm:true,title,c,names,created:Date.now(),rounds:[],meta:[],scores:{},pending:[]}
+ advance(s);if(save(s))render()
+ }
+ scrollTo(0,0)
+}
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+const pairId=(a,b)=>a<b?a+'-'+b:b+'-'+a
+function advance(s){
+ const index=s.rounds.length,ids=s.names.map((_,i)=>i)
+ const games=ids.map(()=>0),last=ids.map(()=>-1),partners=new Map()
+ const keep=new Map(),rest=[],lost=[]
+ s.rounds.forEach((r,i)=>r.forEach((teams,j)=>{
+ const meta=s.meta[i],court=meta.courts[j]
+ teams.forEach(team=>{
+ const k=pairId(...team)
+ partners.set(k,(partners.get(k)||0)+1)
+ for(const id of team){games[id]++;last[id]=i}
+ })
+ if(i!==index-1)return
+ const score=s.scores[i+'-'+j],winner=score[0]?0:1
+ lost.push(...teams[1-winner])
+ if(meta.held[j]&&winner===0)rest.push(...teams[0])
+ else keep.set(court,teams[winner])
+ }))
+ const priority=(a,b)=>games[a]-games[b]||last[a]-last[b]
+ const waiting=shuffle(ids.filter(id=>last[id]<index-1||index===0)).sort(priority)
+ const free=shuffle(Array.from({length:s.c},(_,i)=>i).filter(i=>!keep.has(i)))
+ const courts=[...keep.keys()]
+ const pool=waiting.concat(shuffle(lost).sort(priority))
+ while(free.length&&pool.length>=keep.size*2+4*(courts.length-keep.size+1))courts.push(free.pop())
+ courts.sort((a,b)=>a-b)
+ const picked=pool.slice(0,4*courts.length-2*keep.size)
+ if(picked.length===2&&waiting.length===0&&s.rounds.at(-1).some(r=>r.some(t=>t.every(x=>picked.includes(x))))){picked[1]=pool.find(x=>!picked.includes(x))}
+ // Break ties randomly and prefer partners who have played together least often.
+ const cost=(a,b)=>(partners.get(pairId(a,b))||0)+(index&&s.rounds.at(-1).some(r=>r.some(t=>t.includes(a)&&t.includes(b)))?10000:0)
+ const pairs=[]
+ shuffle(picked)
+ while(picked.length){
+ const a=picked.pop()
+ let best=0
+ for(let i=1;i<picked.length;i++)if(cost(a,picked[i])<cost(a,picked[best]))best=i
+ pairs.push([a,picked.splice(best,1)[0]])
+ }
+ for(let i=0;i<pairs.length;i++)for(let j=i+1;j<pairs.length;j++){
+ const [a,b]=pairs[i],[c,d]=pairs[j],before=cost(a,b)+cost(c,d)
+ if(cost(a,c)+cost(b,d)<before){pairs[i]=[a,c];pairs[j]=[b,d]}
+ else if(cost(a,d)+cost(b,c)<before){pairs[i]=[a,d];pairs[j]=[b,c]}
+ }
+ shuffle(pairs)
+ const round=courts.map(court=>[keep.get(court)||pairs.pop(),pairs.pop()])
+ const active=new Set(round.flat(2))
+ s.rounds.push(round)
+ s.meta.push({courts,held:courts.map(c=>keep.has(c)),rest,idle:ids.filter(id=>!active.has(id)),returned:lost.filter(id=>active.has(id))})
+}
+function render(){
+ const s=current,i=s.rounds.length-1,r=s.rounds[i],m=s.meta[i]
+ const who=id=>'<bdi>'+esc(s.names[id])+'</bdi>'
+ const line=(label,ids)=>ids.length?'<p class="padRest">'+label+' · '+ids.map(who).join('، ')+'</p>':''
+ const ready=r.every((_,j)=>s.scores[i+'-'+j])
+ const rows=computeStandings(s)
+ root.innerHTML=nav+'<h2>'+esc(s.title)+'</h2><div class="padBanner numbers"><span>راند '+fa(i+1)+'</span><span>'+fa(r.length)+' زمین فعال</span></div>'+
+ line('استراحت بعد از دو برد',m.rest)+line('در انتظار',m.idle.filter(id=>!m.rest.includes(id)))+
+ line('بازگشت با یار جدید برای تکمیل زمین‌ها',m.returned)+
+ (r.length<s.c?'<small>به دلیل استراحت اجباری، برای '+fa(s.c-r.length)+' زمین بازیکن کافی نیست.</small>':'')+
+ '<p class="note">برای ثبت یا تغییر نتیجه، تیم برنده را انتخاب کنید.</p>'+
+ r.map((teams,j)=>{
+ const v=s.scores[i+'-'+j],twice=m.held[j]&&v?.[0]
+ return '<section class="padCourt"><div class="numbers"><b>زمین '+fa(m.courts[j]+1)+'</b><span class="tag">'+(v?'نتیجه ثبت شد':'انتخاب برنده')+'</span></div><div class="padGrid">'+teams.map((team,k)=>{
+ const won=!!v?.[k]
+ return '<button data-mm="win" data-team="'+j+'-'+k+'" aria-pressed="'+won+'" class="padTeam '+(won?'won':'')+'"><small>'+(won?'✓ برنده':m.held[j]&&!k?'برندهٔ راند قبل':'تیم '+fa(k+1))+'</small>'+team.map(who).join('')+'</button>'
+ }).join('')+'</div>'+(v?'<small>'+(twice?'برد دوم · هر دو بازیکن تیم برنده راند بعد استراحت می‌کنند.':'تیم برنده راند بعد در همین زمین می‌ماند.')+'</small>':'')+'</section>'
+ }).join('')+
+ '<button data-mm="next" class="primary" '+(ready?'':'disabled')+'>ساخت راند '+fa(i+2)+'</button>'+
+ '<details class="padRules"><summary>آمار بازیکنان</summary><table><thead><tr><th>بازیکن</th><th>بازی</th><th>برد</th><th>باخت</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+esc(row.name)+'</td><td>'+fa(row.g)+'</td><td>'+fa(row.w)+'</td><td>'+fa(row.l)+'</td></tr>').join('')+'</tbody></table></details>'+
+ '<button class="edit" data-mm="finish">پایان و ذخیره در سابقه</button>'
+}
+root.onclick=e=>{
+ const b=e.target.closest('[data-mm]');if(!b)return
+ const cmd=b.dataset.mm,s=current
+ if(cmd==='menu')return menu()
+ if(cmd==='classic'){root.hidden=true;chooseSport('beach');return}
+ if(cmd==='open'){if(s)render();else setupMatch();scrollTo(0,0);return}
+ if(!s)return
+ const i=s.rounds.length-1
+ if(cmd==='win'){
+ const [j,k]=b.dataset.team.split('-').map(Number),id=i+'-'+j
+ const scores={...s.scores}
+ if(scores[id]?.[k])delete scores[id]
+ else scores[id]=k?[0,1]:[1,0]
+ if(save({...s,scores}))render()
+ }
+ if(cmd==='next'&&s.rounds[i].every((_,j)=>s.scores[i+'-'+j])){
+ const next={...s,rounds:s.rounds.slice(),meta:s.meta.slice()}
+ advance(next)
+ if(save(next)){render();scrollTo(0,0)}
+ }
+ if(cmd==='finish'&&confirm('مسابقه با نتایج ثبت‌شده بایگانی شود؟ پس از پایان، امکان ادامه وجود ندارد.')&&archiveGame(s)&&save(null))setupMatch(s)
+}
+return {menu,exists:()=>!!current}
 })()
 
 goSports()
