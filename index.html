@@ -64,7 +64,7 @@
 #padRanks td:nth-child(2){max-width:128px}
 #padRanks summary{font-size:16px}
 .prizes{background:#fff1cc;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}.padTeam,.padCourt{overflow-wrap:anywhere}.padTabs button{font-size:15px}#padApp #padRanks tbody tr:first-child{background:#fff7dd}
-#padExport{width:min(96vw,590px);max-height:92dvh;padding:14px;overflow:auto}#padExport img{display:block;width:100%;height:auto;border-radius:10px}#padExport a{display:block;background:#102944;color:white;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:bold}#padExport small{margin:10px 0}#padExport .numbers{position:sticky;top:-14px;background:white;padding:8px 0}.exportPad{margin:12px 0}@media print{.exportPad,#padExport{display:none!important}}#gameLog{max-height:85dvh;overflow:auto}#gameLog details{padding:12px 0;border-bottom:1px solid #dae4ed}#gameLog summary{cursor:pointer;font-weight:bold}#logBody,h2{overflow-wrap:anywhere}.gameTitle{display:block;font-weight:bold;margin:16px 0}.gameTitle input,#padDialog select{display:block;width:100%;margin:8px 0 16px}.watch{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.watch strong{font:700 26px monospace;color:#163957}.watch button{background:#dff5f1;color:#15475b}@media print{button[onclick="showLog()"]{display:none}}.gameTitle input.matchName{width:100%;text-align:start;font-size:16px} .courtTitle{display:block;overflow-wrap:anywhere;text-align:center;padding:5px}#matchApp .padTeam{align-items:center;gap:5px;font-weight:bold;min-height:112px}#matchApp .padTeam bdi{max-width:100%}#matchApp .padTeam.won{color:#046348}#matchApp .padChoice strong{text-align:right;font:italic bold 23px Arial}#matchApp .padChoice:first-of-type{border-right:4px solid #ff864c}#matchApp .padChoice:nth-of-type(2){border-right:4px solid #05a199}#matchApp .padBanner{margin:12px 0}#matchApp .numbers{gap:6px}#matchApp .padGrid label{min-width:0}#matchApp h2,#matchApp td,#matchApp em{overflow-wrap:anywhere}#matchApp .padRules{margin:14px 0}#matchApp .edit{width:100%}#matchApp .padGrid input{margin-top:4px}#matchApp button:disabled{opacity:.5}</style>
+#padExport{width:min(96vw,590px);max-height:92dvh;padding:14px;overflow:auto}#padExport img{display:block;width:100%;height:auto;border-radius:10px}#padExport a{display:block;background:#102944;color:white;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:bold}#padExport small{margin:10px 0}#padExport .numbers{position:sticky;top:-14px;background:white;padding:8px 0}.exportPad{margin:12px 0}@media print{.exportPad,#padExport{display:none!important}}#gameLog{max-height:85dvh;overflow:auto}#gameLog details{padding:12px 0;border-bottom:1px solid #dae4ed}#gameLog summary{cursor:pointer;font-weight:bold}#logBody,h2{overflow-wrap:anywhere}.gameTitle{display:block;font-weight:bold;margin:16px 0}.gameTitle input,#padDialog select{display:block;width:100%;margin:8px 0 16px}.watch{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.watch strong{font:700 26px monospace;color:#163957}.watch button{background:#dff5f1;color:#15475b}@media print{button[onclick="showLog()"]{display:none}}.gameTitle input.matchName{width:100%;text-align:start;font-size:16px} .courtTitle{display:block;overflow-wrap:anywhere;text-align:center;padding:5px}#matchApp .padTeam{align-items:center;gap:5px;font-weight:bold;min-height:112px}#matchApp .padTeam bdi{max-width:100%}#matchApp .padTeam.won{color:#046348}#matchApp .padChoice strong{text-align:right;font:italic bold 23px Arial}#matchApp .padChoice:first-of-type{border-right:4px solid #ff864c}#matchApp .padChoice:nth-of-type(2){border-right:4px solid #05a199}#matchApp .padBanner{margin:12px 0}#matchApp .numbers{gap:6px}#matchApp .padGrid label{min-width:0}#matchApp h2,#matchApp td,#matchApp em{overflow-wrap:anywhere}#matchApp .padRules{margin:14px 0}#matchApp .edit{width:100%}#matchApp .padGrid input{margin-top:4px}#matchApp button:disabled{opacity:.5}#mmNames{grid-template-columns:1fr;gap:8px}#mmNames .mmRow{display:grid;grid-template-columns:minmax(0,1fr) 78px 44px;gap:6px;align-items:center}#mmNames input{margin:0}#mmNames button{font-size:14px;padding:5px;border-radius:12px}#mmNames [aria-pressed=true]{background:#123854;color:white;border-color:#123854}#mmNames .removePlayer{color:#ae3025;background:#fff3ee;border-color:#f5ded7}#mmNames button:disabled{opacity:.35}#levelCount{color:#07675d;font-size:14px}#matchApp .strongPlayer{color:#075b54;font-size:12px;font-weight:bold}</style>
 <button id="intro" aria-label="Beach Game، ورود به انتخاب ورزش" onclick="endIntro()"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg><strong>Beach Game</strong></button>
 <main><header><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#122d49"/><path fill="#ff743e" d="M8 21a12 12 0 0 1 24 0Z"/><path d="M5 24q7-4 15 0t15 0M9 29q5-3 11 0t11 0" fill="none" stroke="#78edf0" stroke-width="2.6"/></svg>Beach Game</div><div class="topTools" id="toolsBar" hidden><button aria-label="راهنما" onclick="help.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v.6M12 17v.1"/></svg></button><button class="manageBtn" onclick="padApp.hidden?openManage():Pad.manageGame()" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>مدیریت بازی</button></div></header><div style="text-align:left"><button onclick="showLog()">سابقهٔ مسابقات</button></div>
 <dialog id="gameLog" aria-label="سابقهٔ مسابقات"><div class="numbers"><h2>سابقهٔ مسابقات</h2><button onclick="gameLog.close()">بستن</button></div><div id="logBody"></div></dialog>
@@ -264,13 +264,15 @@ const resetOptions={
 let currentAction
 function openManage(){
  manageTitle.textContent='مدیریت بازی';choices.hidden=false;confirmPanel.hidden=true
- resetBtn.disabled=!saved||!Object.keys(saved.scores).length
- newBtn.disabled=!saved
+ const mm=!matchApp.hidden
+ resetBtn.querySelector('small').textContent=mm?'نام‌ها، سطح بازیکنان و قرعهٔ اول حفظ می‌شوند.':'نام‌ها، زمین‌ها و جدول مسابقات حفظ می‌شوند.'
+ resetBtn.disabled=mm?!MM.hasResults():!saved||!Object.keys(saved.scores).length
+ newBtn.disabled=mm?!MM.exists():!saved
  manage.showModal()
 }
 function askAction(action){
  currentAction=action
- const [title,message,label]=resetOptions[action]
+ const [title,message,label]=matchApp.hidden?resetOptions[action]:MM.options[action]
  manageTitle.textContent=title;actionText.textContent=message;applyAction.textContent=label
  manageError.textContent='';choices.hidden=true;confirmPanel.hidden=false
  if(!manage.open)manage.showModal()
@@ -278,6 +280,7 @@ function askAction(action){
 }
 function runAction(){
  const action=currentAction
+ if(!matchApp.hidden)return MM.apply(action)
  let next=null
  if(action==='results')next={...saved,scores:{},done:[],pending:[]}
  if(action==='new'&&!archiveGame(saved))return
@@ -691,17 +694,41 @@ function menu(){
  '<button class="padChoice" data-mm="open"><span class="padBadge">دو نفره · گردش بازیکنان</span><strong dir="ltr">Matchmaking</strong><small>تیم برنده در زمین می‌ماند و بعد از برد دوم استراحت می‌کند.</small>'+(current?'<em>ادامهٔ '+esc(current.title)+' · راند '+fa(current.rounds.length)+'</em>':'')+'</button>'
 }
 const nav='<div class="numbers"><button data-mm="menu">مدل‌های ساحلی</button><b dir="ltr">Matchmaking</b></div>'
+function showTools(){toolsBar.hidden=false;toolsBar.firstElementChild.hidden=true}
 function setupMatch(prev){
+ showTools()
  root.innerHTML=nav+'<h2>تنظیمات مسابقه</h2><form><section class="padCourt"><div class="padGrid"><label>تعداد بازیکنان<input type="number" inputmode="numeric" name="players" min="6" max="128" value="'+(prev?.names.length||12)+'" required></label><label>تعداد زمین‌ها<input type="number" inputmode="numeric" name="courts" min="1" max="32" value="'+(prev?.c||2)+'" required></label></div><small id="mmHint"></small><label class="gameTitle">عنوان مسابقه<input name="caption" dir="auto" maxlength="70" placeholder="مثلاً جام ساحلی کیش" required></label></section>'+
- '<details class="padRules"><summary>قانون گردش بازیکنان</summary>برنده یک بازی دیگر با همان یار در همان زمین می‌ماند. پس از برد دوم هر دو نفر یک راند استراحت می‌کنند. ابتدا منتظرها با اولویت بازی کمتر و انتظار بیشتر وارد می‌شوند. در صورت کمبود، بازنده‌ها با یار جدید برمی‌گردند. بین افراد با شرایط برابر قرعه می‌کشیم.</details><h3>نام بازیکنان</h3><div class="padGrid" id="mmNames"></div><small>برای نام‌های خالی از شمارهٔ بازیکن استفاده می‌شود.</small><p role="alert" class="padError"></p><button class="primary">قرعه‌کشی و شروع بازی</button></form>'
- const form=root.querySelector('form'),{players,courts,caption}=form.elements,box=root.querySelector('#mmNames'),hint=root.querySelector('#mmHint'),draft=prev?.names.slice()||[]
+ '<details class="padRules"><summary>قانون گردش بازیکنان</summary>برنده یک بازی دیگر با همان یار در همان زمین می‌ماند. پس از برد دوم هر دو نفر یک راند استراحت می‌کنند. ابتدا منتظرها با اولویت بازی کمتر و انتظار بیشتر وارد می‌شوند. در صورت کمبود، بازنده‌ها با یار جدید برمی‌گردند. بین افراد با شرایط برابر قرعه می‌کشیم.</details><div class="numbers"><h3>نام و سطح بازیکنان</h3><b id="levelCount"></b></div><small>برای تغییر سطح روی «معمولی» بزنید. تا جای ممکن هر بازیکن قوی با یک بازیکن معمولی هم‌تیمی می‌شود.</small><div class="padGrid" id="mmNames"></div><small>برای نام‌های خالی از شمارهٔ بازیکن استفاده می‌شود.</small><p role="alert" class="padError"></p><button class="primary">قرعه‌کشی و شروع بازی</button></form>'
+ const form=root.querySelector('form'),{players,courts,caption}=form.elements,box=root.querySelector('#mmNames'),hint=root.querySelector('#mmHint'),draft=prev?.names.slice()||[],levels=prev?.strong?.slice()||[]
+ const summary=()=>root.querySelector('#levelCount').textContent=fa(levels.slice(0,box.children.length).filter(Boolean).length)+' قوی'
+ const capture=()=>box.querySelectorAll('input').forEach((el,i)=>draft[i]=el.value)
  const update=()=>{
  const n=players.valueAsNumber,c=courts.valueAsNumber
  if(!form.players.validity.valid||!courts.validity.valid)return
  hint.textContent='در هر راند '+fa(c*4)+' نفر بازی می‌کنند. برای جایگزینی همهٔ بازنده‌ها حداقل '+fa(c*6)+' نفر و برای گردش کامل پس از دو برد هم‌زمان '+fa(c*8)+' نفر لازم است.'
- box.querySelectorAll('input').forEach((el,i)=>draft[i]=el.value)
- box.innerHTML=Array.from({length:n},(_,i)=>'<input dir="auto" maxlength="32" aria-label="'+def(i)+'" placeholder="'+def(i)+'">').join('')
- box.querySelectorAll('input').forEach((el,i)=>el.value=draft[i]||'')
+ capture()
+ box.replaceChildren()
+ for(let i=0;i<n;i++){
+ const row=document.createElement('div')
+ row.className='mmRow'
+ row.innerHTML='<input dir="auto" maxlength="32" aria-label="'+def(i)+'" placeholder="'+def(i)+'"><button type="button"></button><button type="button" class="removePlayer" aria-label="حذف '+def(i)+'" '+(n<=Math.max(6,c*4)?'disabled':'')+'>حذف</button>'
+ const [input,level,remove]=row.children
+ input.value=draft[i]||''
+ const paint=()=>{
+ level.setAttribute('aria-pressed',String(!!levels[i]))
+ level.textContent=levels[i]?'قوی':'معمولی'
+ level.setAttribute('aria-label','سطح '+def(i)+'، '+level.textContent)
+ }
+ paint()
+ level.onclick=()=>{levels[i]=!levels[i];paint();summary()}
+ remove.onclick=()=>{
+ if(!players.validity.valid||!courts.validity.valid||players.valueAsNumber<=Math.max(6,4*courts.valueAsNumber))return
+ if((input.value.trim()||levels[i])&&!confirm('«'+(input.value.trim()||def(i))+'» از فهرست حذف شود؟'))return
+ capture();draft.splice(i,1);levels.splice(i,1);box.replaceChildren();players.value=n-1;update()
+ }
+ box.append(row)
+ }
+ summary()
  }
  players.oninput=courts.oninput=update;update()
  form.onsubmit=e=>{
@@ -712,7 +739,7 @@ function setupMatch(prev){
  if(n<4*c)return fail('برای این تعداد زمین حداقل '+fa(4*c)+' بازیکن لازم است.')
  const names=Array.from(box.querySelectorAll('input'),(el,i)=>el.value.trim()||def(i))
  if(new Set(names).size!==n)return fail('نام بازیکنان باید متفاوت باشد.')
- const s={mm:true,title,c,names,created:Date.now(),rounds:[],meta:[],scores:{},pending:[]}
+ const s={mm:true,title,c,names,strong:names.map((_,i)=>!!levels[i]),created:Date.now(),rounds:[],meta:[],scores:{},pending:[]}
  advance(s);if(save(s))render()
  }
  scrollTo(0,0)
@@ -747,21 +774,35 @@ function advance(s){
  while(free.length&&pool.length>=keep.size*2+4*(courts.length-keep.size+1))courts.push(free.pop())
  courts.sort((a,b)=>a-b)
  const picked=pool.slice(0,4*courts.length-2*keep.size)
- if(picked.length===2&&waiting.length===0&&s.rounds.at(-1).some(r=>r.some(t=>t.every(x=>picked.includes(x))))){picked[1]=pool.find(x=>!picked.includes(x))}
- // Break ties randomly and prefer partners who have played together least often.
- const cost=(a,b)=>(partners.get(pairId(a,b))||0)+(index&&s.rounds.at(-1).some(r=>r.some(t=>t.includes(a)&&t.includes(b)))?10000:0)
+ const strong=id=>!!s.strong?.[id]
+ const prev=new Set(index?s.rounds.at(-1).flat().map(t=>pairId(...t)):[])
+ // At the entry cutoff, trade only equally eligible players to balance new teams.
+ let excess=picked.filter(strong).length-picked.length/2
+ for(let j=picked.length;j<pool.length&&excess>0;j++){
+ if(strong(pool[j]))continue
+ const k=picked.findLastIndex(id=>strong(id)&&!priority(id,pool[j])&&last[id]===last[pool[j]])
+ if(k>=0){picked[k]=pool[j];excess--}
+ }
+ if(picked.length===2&&prev.has(pairId(...picked))){
+ const alt=pool.filter(x=>!picked.includes(x))
+ picked[1]=alt.find(x=>!strong(picked[0])||!strong(x))??alt[0]
+ }
+ // Immediate rematches are forbidden. Then minimize strong pairs, then repetitions.
+ const weight=2*index+1
+ const cost=(a,b)=>(partners.get(pairId(a,b))||0)+(strong(a)&&strong(b)?weight:0)+(prev.has(pairId(a,b))?4*weight:0)
  const pairs=[]
- shuffle(picked)
+ shuffle(picked).sort((a,b)=>Number(strong(a))-Number(strong(b)))
  while(picked.length){
  const a=picked.pop()
  let best=0
  for(let i=1;i<picked.length;i++)if(cost(a,picked[i])<cost(a,picked[best]))best=i
  pairs.push([a,picked.splice(best,1)[0]])
  }
- for(let i=0;i<pairs.length;i++)for(let j=i+1;j<pairs.length;j++){
+ for(let pass=0;pass<2;pass++)for(let i=0;i<pairs.length;i++)for(let j=i+1;j<pairs.length;j++){
  const [a,b]=pairs[i],[c,d]=pairs[j],before=cost(a,b)+cost(c,d)
- if(cost(a,c)+cost(b,d)<before){pairs[i]=[a,c];pairs[j]=[b,d]}
- else if(cost(a,d)+cost(b,c)<before){pairs[i]=[a,d];pairs[j]=[b,c]}
+ const x=cost(a,c)+cost(b,d),y=cost(a,d)+cost(b,c)
+ if(x<before&&x<=y){pairs[i]=[a,c];pairs[j]=[b,d]}
+ else if(y<before){pairs[i]=[a,d];pairs[j]=[b,c]}
  }
  shuffle(pairs)
  const round=courts.map(court=>[keep.get(court)||pairs.pop(),pairs.pop()])
@@ -770,8 +811,9 @@ function advance(s){
  s.meta.push({courts,held:courts.map(c=>keep.has(c)),rest,idle:ids.filter(id=>!active.has(id)),returned:lost.filter(id=>active.has(id))})
 }
 function render(){
+ showTools()
  const s=current,i=s.rounds.length-1,r=s.rounds[i],m=s.meta[i]
- const who=id=>'<bdi>'+esc(s.names[id])+'</bdi>'
+ const who=id=>'<bdi>'+esc(s.names[id])+'</bdi>'+(s.strong?.[id]?'<span class="strongPlayer"> قوی</span>':'')
  const line=(label,ids)=>ids.length?'<p class="padRest">'+label+' · '+ids.map(who).join('، ')+'</p>':''
  const ready=r.every((_,j)=>s.scores[i+'-'+j])
  const rows=computeStandings(s)
@@ -813,7 +855,20 @@ root.onclick=e=>{
  }
  if(cmd==='finish'&&confirm('مسابقه با نتایج ثبت‌شده بایگانی شود؟ پس از پایان، امکان ادامه وجود ندارد.')&&archiveGame(s)&&save(null))setupMatch(s)
 }
-return {menu,exists:()=>!!current}
+const options={
+ results:['پاک کردن نتایج','مسابقهٔ فعلی بایگانی می‌شود. از راند اول با همان قرعه و سطح بازیکنان شروع می‌کنید.','ریست بازی'],
+ new:['مسابقات جدید','نتایج در سابقه می‌مانند. نام‌ها و سطح بازیکنان را می‌توانید قبل از قرعه‌کشی جدید تغییر دهید.','شروع مجدد'],
+ all:['پاک کردن همه اطلاعات','فقط اطلاعات مسابقهٔ جاری Matchmaking شامل نام‌ها، سطح بازیکنان و نتایج بدون بایگانی حذف می‌شود. سابقهٔ قبلی و سایر مدل‌ها حفظ می‌شوند.','حذف همه']
+}
+function apply(action){
+ const s=current
+ if(action!=='all'&&(!s||!archiveGame(s)))return
+ const next=action==='results'?{...s,created:Date.now(),rounds:s.rounds.slice(0,1),meta:s.meta.slice(0,1),scores:{}}:null
+ if(!save(next))return
+ manage.close()
+ if(next){render();scrollTo(0,0)}else setupMatch(action==='new'?s:null)
+}
+return {menu,options,apply,hasResults:()=>!!current&&Object.keys(current.scores).length>0,exists:()=>!!current}
 })()
 
 goSports()
